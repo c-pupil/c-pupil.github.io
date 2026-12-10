@@ -252,16 +252,6 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
 .enter {display:inline-flex;align-items:center;gap:14px;margin-top:clamp(15px,1.55vw,27px);text-decoration:none;font-weight:600;font-size:14px;background:#0071e3;border-radius:40px;padding:10px 18px;color:white;}
 .enter:hover {background:#087bec;}
 .enter span {font-family:Arial,sans-serif;}.enter:hover span {transform:translateY(2px);}
-.cover-plate {margin:0;min-width:0;}
-.plate-display {overflow:hidden;border-radius:17px;padding:6px 6px 0;background:linear-gradient(155deg,#626873,#272d35 34%,#1a1d22 85%);border:1px solid #ffffff38;box-shadow:0 12px 26px #0006,inset 0 1px 0 #ffffff22;}
-.cover-plate img {display:block;width:100%;height:auto;border-radius:10px 10px 2px 2px;background:#282b32;}
-.cover-plate figcaption {color:#b9c0cb;font-size:12px;line-height:1.4;margin:11px 4px 0;}
-.cover-plate figcaption b {font-weight:700;color:#f2f4f8;}
-.cover-plate figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;}
-.cover-plate figcaption a {color:#abd2ff;text-underline-offset:3px;}
-.plate-key {display:grid;grid-template-columns:repeat(3,1fr);padding:8px 0 9px;}
-.plate-key span {font:11px var(--mono);color:#e7edf4;text-align:center;}
-.plate-key span:not(:first-child){border-left:1px solid #505660;}
 .experiment-intro {padding-top:clamp(24px,2.35vw,44px);}
 .section-top {display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:15px;}
 .section-top>div {display:flex;align-items:baseline;gap:12px;}
@@ -323,8 +313,6 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
   .paper-name {font-size:clamp(32px,7.3vw,45px);text-wrap:pretty;}
   .paper-summary {margin-top:11px;}
   .enter {margin-top:12px;font-size:13px;}
-  .cover-plate {margin-top:18px;}
-  .cover-plate figcaption {font-size:11px;margin-top:6px;}
   .section-top {align-items:start;}
   .section-top>div {gap:7px;}
   .section-top p {font-size:11px;text-align:right;}
@@ -377,31 +365,6 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
 .manual-entry {color:#cedce9;font-weight:540;font-size:14px}
 .manual-entry:hover {color:#fff;text-decoration:underline;text-underline-offset:4px}
 .manual-entry span {color:#a9ccf4;font-family:var(--mono)}
-.plate-display {border-radius:11px;padding:4px 4px 0;background:#202934;box-shadow:0 12px 30px #070c134d,inset 0 1px 0 #ffffff1a}
-.plate-optics {position:relative;overflow:hidden;border-radius:7px 7px 1px 1px}
-.plate-optics #plate-image {border-radius:0}
-#detail-crop {position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#detail-crop:active {cursor:grabbing}
-#detail-crop:focus-visible {outline:2px solid #c4e2ff;outline-offset:-3px}
-.plate-key {padding:0;gap:1px}
-.plate-key a {
-  display:flex;align-items:baseline;justify-content:space-between;gap:5px;min-width:0;
-  padding:9px clamp(6px,.8vw,14px);text-decoration:none;color:#f2f6fc;
-}
-.plate-key a+a {border-left:1px solid #43505b}
-.plate-key a:hover,.plate-key a:focus-visible {background:#344454}
-.plate-key a:focus-visible {outline-offset:-2px}
-.plate-key b,.plate-key small {font:clamp(10px,.75vw,13px)/1.4 var(--mono)}
-.plate-key small {color:#b4c6d8}
-.cover-plate figcaption {align-items:center;margin:8px 1px 0;min-height:27px}
-.cover-plate figcaption b {font-weight:560}
-.plate-scene {font:10px/1.3 var(--mono);letter-spacing:.015em;margin-left:10px;color:#b1c1d1}
-#detail-toggle {
-  display:inline-flex;align-items:center;gap:5px;min-height:29px;border:1px solid #63707e;
-  color:#e7eff7;border-radius:5px;padding:2px 8px;font:11px/1.3 var(--mono);
-}
-#detail-toggle .icon {width:14px;height:14px}
-#detail-toggle:hover,#detail-toggle[aria-pressed=true] {background:#d5e8ff;border-color:#d5e8ff;color:#152536}
 #capture-progress {display:grid;grid-template-columns:repeat(8,1fr);gap:2px;height:3px;flex:none;background:var(--paper)}
 #capture-progress i {background:#e2e8ed}
 #capture-progress i.done {background:#387bd0}
@@ -433,13 +396,11 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
   .cover-inner {grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
   .paper-name {font-size:clamp(24px,3.2vw,30px)}
   .cover-actions {gap:6px 12px}
-  .plate-key a {padding:7px 5px}
 }
 @media(max-width:640px) {
   .paper-name {font-size:clamp(24px,5.8vw,32px);max-width:25ch}
   .cover-actions {margin-top:14px}
   .manual-entry {font-size:13px}
-  .plate-key a {padding:7px;min-height:32px}
 }
 
 /* The same bladed aperture appears on the cover and on the working camera. */
@@ -452,8 +413,6 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
   inset:-88% -25% -118% 22%;border-radius:50%;
   background:repeating-radial-gradient(ellipse at center,transparent 0 52px,#b5d0d106 53px 54px,transparent 55px 76px);
 }
-.plate-display {background:linear-gradient(150deg,#45555f,#192831 65%);box-shadow:0 18px 48px #050c1366,inset 0 1px 0 #ffffff38}
-.plate-key a:hover,.plate-key a:focus-visible {box-shadow:inset 0 -2px #a5d4e5}
 .controls .setting-head strong {display:inline-flex;align-items:baseline;gap:8px}
 .control-role {font:9px/1 var(--mono);letter-spacing:.04em;color:#596f79}
 .setting-head .step-change {font:10px var(--mono);color:#4b6874}
@@ -521,98 +480,73 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
   letter-spacing:-.013em;color:#e9eff1;
 }
 .cover-actions {margin-top:clamp(21px,2.25vw,43px);column-gap:clamp(18px,1.9vw,32px)}
-.plate-key a {justify-content:center;align-items:center;padding:8px 4px 9px}
-.plate-key b {font:500 clamp(11px,.83vw,15px)/1.35 var(--mono);color:#d7e1e5}
-.cover-plate figcaption {margin-top:7px}
 @media(max-width:800px){.cover-inner{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}}
 @media(prefers-reduced-motion:reduce){.signature-button {cursor:default}}
 </style>
 
 <style id="project-cover-css">
-.mast-inner,.cover-inner {max-width:1500px}
-.mast-inner {height:clamp(52px,4.25vw,68px)}
+.mast-inner {max-width:1500px;height:clamp(52px,4.25vw,65px)}
 .mast .home-mark {display:inline-flex;align-items:center;gap:8px;color:#172e39;font:650 18px/1 var(--sans);letter-spacing:-.015em;text-decoration:none}
 .home-mark .icon {width:22px;height:22px;stroke-width:1.6}
 .mast-nav {gap:clamp(17px,2.25vw,33px)}
-.mast-nav a,.mast-nav .protocol {font-weight:550;font-size:13px}
+.mast-nav a,.mast-nav .protocol {font:550 13px/1.4 var(--sans)}
 .mast-nav .protocol {margin:0}
-.cover {background:radial-gradient(ellipse at 85% 20%,#233e48 0%,#182f3a 34%,#10232e 73%,#0e202a)}
-.cover::before {opacity:.42}
-.cover-inner {display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:center;column-gap:clamp(30px,4vw,68px);padding-block:clamp(36px,3.9vw,66px);margin-inline:auto}
-.cover-copy {min-width:0;max-width:none}
+.cover {background:radial-gradient(ellipse at 50% -10%,#284651 0%,#192f3b 43%,#10212c 82%,#0c1a25)}
+.cover::before {inset:-180% -32% -110%;opacity:.53}
+.cover-inner {display:block;width:calc(100% - 2 * var(--gutter));max-width:1560px;padding-block:clamp(36px,3.8vw,66px) clamp(37px,3.4vw,58px);margin-inline:auto}
+.cover-copy {width:100%;max-width:none;text-align:center}
+.cover .project-wordmark {display:block;width:clamp(230px,24vw,360px);height:auto;max-width:90%;margin:0 auto clamp(18px,1.8vw,28px);overflow:visible}
 .cover h1 {margin:0}
-.cover .signature-button {width:clamp(176px,13.4vw,224px);max-width:100%;margin:0 0 clamp(10px,.95vw,16px)}
-.cover .paper-name {display:block;max-width:none;font:560 clamp(38px,3.48vw,59px)/1.13 var(--sans);color:#f3f8fa;letter-spacing:-.021em;text-wrap:pretty}
-.cover .title-line {display:block}
-.cover-credits {margin-top:clamp(18px,1.55vw,27px)}
-.cover-authors {max-width:67ch;font:470 clamp(15px,1.15vw,18px)/1.6 var(--sans);letter-spacing:0;color:#e5eef2;text-wrap:pretty}
+.cover .paper-name {display:block;max-width:100%;margin-inline:auto;font:560 clamp(35px,3.04vw,52px)/1.16 var(--sans);letter-spacing:-.025em;text-wrap:balance;color:#f5f8fa}
+.cover .title-line,.cover .title-tail {display:inline}
+.cover-credits {margin:clamp(17px,1.6vw,26px) auto 0}
+.cover-authors {max-width:1240px;margin-inline:auto;font:490 clamp(15px,1.17vw,19px)/1.65 var(--sans);letter-spacing:0;text-wrap:balance;color:#edf2f5}
 .cover-authors .author-person {white-space:nowrap}
-.cover-authors a {color:inherit;text-underline-offset:3px;text-decoration-color:#7ba1b080;text-decoration-thickness:1px}
-.cover-authors a:hover {color:white;text-decoration-color:#b1d3df}
-.cover-credits sup {font-size:.65em;margin-left:.08em;color:#bdd0d9}
-.cover-affiliations {display:flex;flex-wrap:wrap;gap:1px 16px;margin:8px 0 0;padding:0;list-style:none;color:#bbccd5;font:400 clamp(12px,.95vw,14px)/1.55 var(--sans)}
-.cover-affiliations sup {margin:0 .3em 0 0;color:#d1e1e7}
-.cover .cover-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:clamp(18px,1.75vw,29px) 0 0}
-.cover-actions .resource {display:inline-flex;align-items:center;justify-content:center;min-height:38px;gap:7px;padding:7px 13px;border:1px solid #9bb7c14a;border-radius:7px;text-decoration:none;letter-spacing:0;background:transparent;color:#eef5f8;font:570 13px/1.25 var(--sans)}
-.cover-actions .resource.pending {color:#c2d0d7;background:#d0e1eb05}
-.resource .icon {height:15px;width:15px;stroke-width:1.7}
-.resource small {font:450 11px/1.25 var(--sans);color:#b9c9d2}
-.cover-actions .resource.demo {color:#153240;background:#e0f0f5;border-color:#e0f0f5}
-.cover-actions a.resource:hover {background:#aac7d71c;border-color:#b1ccd6}
-.cover-actions a.demo:hover {color:#112c37;background:#f2f9fb;border-color:#f2f9fb}
-.cover-plate {margin:0;min-width:0}
-.cover .plate-display {padding:3px 3px 0;border-radius:10px;background:#192d37;border:1px solid #cedeeb40;box-shadow:0 16px 46px -20px #06121d99}
-.cover .plate-display img {border-radius:7px 7px 0 0}
-.cover .plate-key a {padding:7px 4px;min-height:28px}
-.cover-plate figcaption {margin:8px 2px 0;gap:7px 12px;flex-wrap:wrap}
-.cover .plate-controls {display:flex;align-items:center;gap:10px}
-.plate-controls a {display:inline-flex;align-items:center;gap:4px;color:#d4e4ec;text-decoration:none;font:560 12px/1.25 var(--sans)}
-.plate-controls a:hover {text-decoration:underline}
-.plate-controls .icon {width:12px;height:12px}
-@media (min-width:1600px) {
- .cover .paper-name {font-size:57px}
+.cover-authors a {color:inherit;text-decoration-color:#8eabb977;text-decoration-thickness:1px;text-underline-offset:.16em}
+.cover-authors a:hover {text-decoration-color:#dceaf1}
+.cover-credits sup {font-size:.64em;margin-left:.11em;color:#c4d4de}
+.cover-affiliations {display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:2px 18px;margin:6px auto 0;padding:0;list-style:none;color:#c0d0da;font:400 clamp(12px,.97vw,15px)/1.5 var(--sans)}
+.cover-affiliations sup {margin:0 .32em 0 0}
+.cover .cover-actions {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;margin:clamp(19px,1.75vw,28px) auto 0}
+.cover-actions .resource {display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 15px;min-height:38px;border:1px solid #9eb7c369;border-radius:22px;background:transparent;color:#f1f6fa;text-decoration:none;letter-spacing:0;font:565 13px/1.25 var(--sans)}
+.cover-actions .icon {height:15px;width:15px;stroke-width:1.65}
+.cover-actions .pending {color:#dce7ed;border-color:#8197a052}
+.cover-actions .paper-state {display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.cover-actions small {font:450 11px/1.25 var(--sans);color:#b4c7d2}
+.cover-actions .demo {border-color:#c7e0ea;background:#c7e0ea;color:#152a36}
+.cover-actions a.resource:hover {border-color:#c8dbe5;background:#99bed51a}
+.cover-actions a.demo:hover {border-color:#eaf9ff;background:#eaf9ff}
+@media(max-width:1000px){
+  .cover .title-line {display:block}
+  .cover .paper-name {font-size:clamp(28px,4.4vw,41px)}
+  .cover-authors {max-width:760px}
 }
-@media (min-width:851px) and (max-width:1100px) {
- .cover-inner {column-gap:25px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
- .cover .paper-name {font-size:clamp(32px,3.45vw,38px)}
- .cover .signature-button {width:165px}
- .cover-affiliations {gap:1px 12px}
- .cover-authors {font-size:14.5px}
- .cover .plate-controls {gap:7px}
+@media(max-width:740px){
+  .mast-inner {height:52px}
+  .cover-affiliations {display:block;margin-top:8px;font-size:12px;line-height:1.52}
+  .cover-authors {max-width:620px;font-size:15px}
 }
-@media (max-width:850px) {
- .mast-inner {height:54px}
- .cover-inner {display:grid;grid-template-columns:minmax(0,1fr);row-gap:25px;padding-block:30px 24px}
- .cover .signature-button {width:160px;margin-bottom:10px}
- .cover .paper-name {font-size:clamp(32px,5.65vw,43px)}
- .cover-authors {max-width:67ch}
- .cover-credits {margin-top:15px}
- .cover-affiliations {gap:1px 14px;margin-top:6px}
- .cover .cover-actions {margin-top:16px}
- .cover-plate {margin:0}
- .cover .plate-display {max-width:none}
+@media(max-width:520px){
+  .mast .home-mark {font-size:17px;gap:5px}
+  .mast-nav {gap:14px}
+  .mast-nav a,.mast-nav .protocol {font-size:12px}
+  .cover-inner {padding-block:31px 28px}
+  .cover .project-wordmark {width:clamp(183px,55vw,246px);margin-bottom:17px}
+  .cover .paper-name {font-size:clamp(24px,6.4vw,32px);line-height:1.2;letter-spacing:-.017em}
+  .cover-credits {margin-top:15px}
+  .cover-authors {font-size:14px;line-height:1.6}
+  .cover-affiliations {font-size:11.75px}
+  .cover .cover-actions {gap:6px;margin-top:17px}
+  .cover-actions .resource {min-height:37px;padding:7px 10px;gap:5px;font-size:12px}
+  .cover-actions small {font-size:10px}
+  .cover-actions .icon {height:14px;width:14px}
+  .cover-actions .paper-state {gap:4px}
 }
-@media (max-width:520px) {
- .mast .home-mark {font-size:17px;gap:5px}
- .mast-nav {gap:14px}
- .mast-nav a,.mast-nav .protocol {font-size:12px}
- .cover-inner {padding-top:23px;row-gap:20px}
- .cover .signature-button {width:141px;margin-bottom:8px}
- .cover .paper-name {font-size:clamp(26px,7.4vw,36px);line-height:1.13}
- .cover-credits {margin-top:12px}
- .cover-authors {font-size:14px;line-height:1.55}
- .cover-affiliations {display:block;font-size:11.5px;line-height:1.55;margin-top:6px}
- .cover-actions .resource {font-size:12.5px;gap:5px;min-height:35px;padding:6px 9px}
- .cover-actions .resource small {font-size:10px}
- .cover-actions .resource .icon {width:14px;height:14px}
- .cover .cover-actions {gap:6px}
- .cover-plate figcaption {margin-top:6px}
-}
-@media (max-width:354px) {
- .cover-actions .resource {padding-inline:9px;min-height:41px}
- .paper-state {display:grid;gap:1px;text-align:left}
- .cover-actions .paper-state small {font-size:9px}
- .cover .cover-actions {gap:5px}
+@media(max-width:354px){
+  .cover-actions .resource {padding-inline:7px;gap:4px}
+  .cover .cover-actions {gap:5px}
+  .cover-actions .paper-state {display:grid;text-align:left;gap:0}
+  .cover-actions .resource {min-height:40px}
 }
 </style>
 
@@ -676,21 +610,12 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
   <main>
     <section class="cover" aria-labelledby="paper-title"><div class="cover-inner">
       <div class="cover-copy">
-        <button type="button" class="signature-button" aria-label="Replay the three camera tasks forming RL-3A" title="Replay the wordmark animation">
-          <svg class="camera-signature" viewBox="0 0 520 100" focusable="false" aria-hidden="true">
+        <svg class="project-wordmark" viewBox="0 8 291 80" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="silver-type" x2="0" y2="1"><stop stop-color="#f6f7f6"/><stop offset=".6" stop-color="#e1e8e9"/><stop offset="1" stop-color="#b5c8d0"/></linearGradient>
-              <linearGradient id="task-reflections" x1="0" y1="-70" x2="10" y2="0" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#edcfac" stop-opacity="0"/><stop offset=".16" stop-color="#edcfac"/><stop offset=".31" stop-color="#edcfac" stop-opacity="0"/>
-                <stop offset=".40" stop-color="#a0eeeb" stop-opacity="0"/><stop offset=".52" stop-color="#a0eeeb"/><stop offset=".64" stop-color="#a0eeeb" stop-opacity="0"/>
-                <stop offset=".70" stop-color="#d4c2f5" stop-opacity="0"/><stop offset=".87" stop-color="#d4c2f5"/><stop offset="1" stop-color="#d4c2f5" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="lock-light" x1="-8" x2="8" y1="-30" y2="-22" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#edfcff" stop-opacity="0"/><stop offset=".5" stop-color="#edfcff" stop-opacity=".72"/><stop offset="1" stop-color="#edfcff" stop-opacity="0"/>
-              </linearGradient>
-              <clipPath id="three-outline"><rect x="0" y="-76" width="53" height="80"/></clipPath>
-              <clipPath id="joint-outline"><use href="#joint-glyphs"/></clipPath>
               <clipPath id="letter-bowl"><path d="M14 12h13c17 0 29 8 29 22S44 55 27 55H14Z"/></clipPath>
+              <linearGradient id="polished-silver" x2="0" y2="1">
+                <stop stop-color="#f4fbfd"/><stop offset="1" stop-color="#b9d2de"/>
+              </linearGradient>
             </defs>
             <g fill="#e9eef0">
               <path d="M1 11h27c18 0 29 8 29 23 0 10-6 17-16 21l19 28H44L25 56H14v27H1Z"/>
@@ -701,22 +626,9 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
               <image href="assets/page/7bc9e351d693.webp" x="2" y="0" width="66" height="66"/>
             </g>
             <image href="assets/page/8c22bc8f05f0.webp" x="0" y="10.8" width="13.5" height="72.35" preserveAspectRatio="none" transform="translate(78.3 0) scale(-1 1)"/>
-            <text class="logo-prefix" x="110" y="83">-</text>
-            <g id="signature-slot" transform="translate(140 0)">
-              <g class="task-letter" fill="#edcfac" opacity="0"><text>A<tspan></tspan></text></g>
-              <g class="task-letter" fill="#b5dedd" opacity="0"><text>A<tspan></tspan></text></g>
-              <g class="task-letter" fill="#c8c8e9" opacity="0"><text>A<tspan></tspan></text></g>
-              <g id="joint-name" transform="translate(0 83)">
-                <text id="joint-glyphs">3A</text>
-                <use id="three-reflections" href="#joint-glyphs" fill="url(#task-reflections)" clip-path="url(#three-outline)" opacity="0"/>
-                <g id="letter-a-sensor" clip-path="url(#joint-outline)" opacity="0">
-                  <image href="assets/page/8515f025f907.webp" x="73" y="-30" width="24" height="8.8" preserveAspectRatio="none"/>
-                  <rect x="73" y="-30" width="24" height="8.8" fill="url(#lock-light)"/>
-                </g>
-              </g>
-            </g>
+            <path fill="#dce9ef" d="M117 50h45v8h-45z"/>
+            <text x="170" y="83" textLength="120" lengthAdjust="spacingAndGlyphs" fill="url(#polished-silver)" style="font:560 100px/1 var(--sans);letter-spacing:0">3A</text>
           </svg>
-        </button>
 
         <h1 id="paper-title"><span class="sr-only">RL-3A: </span><span class="paper-name"><span class="title-line">Reinforcement Learning</span> <span class="title-line">for Joint 3A <span class="title-tail">Camera Control</span></span></span></h1>
         <div class="cover-credits" aria-label="Authors and affiliations">
@@ -729,20 +641,6 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
           <a class="resource demo" href="#experiment"><svg class="icon" aria-hidden="true"><use href="#i-controls"/></svg>Live demo</a>
         </div>
       </div>
-      <figure class="cover-plate">
-        <div class="plate-display">
-          <div class="plate-optics" id="plate-optics">
-            <img id="plate-image" src="assets/page/900962c561c8.webp" width="1502" height="664" alt="The flower stall at input, step 2 and step 8. Yellow petals and lettering emerge as the exposure changes.">
-            <canvas id="detail-crop" width="1502" height="664" tabindex="-1" aria-label="Synchronized two-times detail. Use arrow keys to pan all three views, or click a detail to center it." hidden></canvas>
-          </div>
-          <div class="plate-key" aria-label="Inspect a recorded capture">
-            <a href="#viewer" data-cover-step="0"><b>Input</b></a>
-            <a href="#viewer" data-cover-step="2"><b>Step 2</b></a>
-            <a href="#viewer" data-cover-step="8"><b>Step 8</b></a>
-          </div>
-        </div>
-        <figcaption><span><b>Flower stall</b><span class="plate-scene">TriASet / 0154</span></span><span class="plate-controls"><a href="#viewer" id="plate-replay"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch replay</a><button type="button" id="detail-toggle" aria-pressed="false" aria-controls="detail-crop"><svg class="icon" aria-hidden="true"><use href="#i-view"/></svg>2× detail</button></span></figcaption>
-      </figure>
     </div></section>
     <div class="shell">
 
@@ -1413,156 +1311,9 @@ data.scenes.forEach(s => {
   b.addEventListener("click",() => selectScene(s));
   $("#scenes").append(b);
 });
-const coverScene = data.scenes.find(item => item.id === "0154");
-function openCoverCapture(index) {
-  selectScene(coverScene);
-  if (index === undefined) toggleAuto(); else showStep(index);
-}
-$("#plate-replay").addEventListener("click", () => openCoverCapture());
-for (const link of $$("[data-cover-step]")) {
-  const index = Number(link.dataset.coverStep);
-  link.title = (index ? "Step " + index : "Input") + " · " + format(2,coverScene.frames[index].values[2]) + " · inspect capture";
-  link.addEventListener("click", () => openCoverCapture(index));
-}
 
 // The A from each task is kept in view until all three resolve into the project name.
-function installSignature() {
-  const button = $(".signature-button"), slot = $("#signature-slot"), final = $("#joint-name");
-  const taskReflections = $("#three-reflections"), sensor = $("#letter-a-sensor"), sensorGlint = $("#lock-light");
-  const letters = $$(".task-letter"), tails = letters.map(letter => letter.querySelector("tspan"));
-  const names = ["uto exposure","utofocus","uto white balance"];
-  const beat = 2150, gather = beat*3, still = gather+530, close = still+510, end = close+420;
-  const cycle = end+5200, baseline = 83;
-  let elapsed = 0, frame = 0, previous, visible = false;
-  const clamp = value => Math.max(0,Math.min(1,value));
-  const ease = value => { const u=clamp(value); return u*u*(3-2*u); };
-  const mix = (a,b,u) => a+(b-a)*u;
 
-  function draw(time) {
-    const finished = time >= end;
-    button.dataset.phase = finished ? "joint" : time < gather ? "tasks" : time < close ? "gather" : "merge";
-    const collapse = ease((time-close)/380);
-    // A short mechanical detent precedes the one-way lock into 3A.
-    const impulse = clamp((time-still-160)/210);
-    const shift = 1.4*Math.sin(4*Math.PI*impulse)*Math.sin(Math.PI*impulse);
-    const reveal = ease((time-close-94)/280);
-    final.setAttribute("opacity",String(finished ? 1 : reveal));
-    final.setAttribute("transform","translate(" + (finished ? 0 : mix(5,0,reveal)) + " " + baseline + ")");
-    // The task colors settle into the 3 before the light passes over the A.
-    const settle = reducedMotion.matches ? -1000 : time - end;
-    const colors = ease((settle+120)/240)*(1-ease((settle-200)/350));
-    const texture = ease((settle-220)/210)*(1-ease((settle-640)/290));
-    taskReflections.setAttribute("opacity",String(colors));
-    sensor.setAttribute("opacity",String(texture));
-    if (texture > 0) {
-      const sweep = ease((settle-290)/500);
-      sensorGlint.setAttribute("gradientTransform","translate("+mix(64,107,sweep)+" 0)");
-    }
-    letters.forEach((letter,i) => {
-      const age=time-i*beat;
-      if (age<0 || finished) { letter.setAttribute("opacity","0"); return; }
-      const suffix=names[i];
-      let count=suffix.length;
-      if (age<660) count=Math.floor(clamp(age/660)*suffix.length);
-      if (age>1390) count=Math.ceil((1-clamp((age-1390)/360))*suffix.length);
-      const text=suffix.slice(0,count);
-      if (tails[i].textContent!==text) tails[i].textContent=text;
-      const park=ease((age-1750)/355);
-      const lift=ease((time-gather)/530);
-      let x=mix(0,3+i*23,park), y=mix(baseline,30,park), size=mix(.43,.225,park);
-      x=mix(x,44*i,lift)+shift; y=mix(y,baseline,lift); size=mix(size,.535,lift);
-      x=mix(x,52,collapse); size=mix(size,.98,collapse);
-      letter.setAttribute("transform","translate("+x.toFixed(2)+" "+y.toFixed(2)+") scale("+size.toFixed(4)+")");
-      letter.setAttribute("opacity",String(mix(1,.81,park*(1-lift))*(1-reveal)));
-    });
-  }
-  function advance(now) {
-    frame=0;
-    if (previous!==undefined) elapsed=(elapsed+Math.min(now-previous,120))%cycle;
-    previous=now;
-    if (elapsed<end+1000 || sensor.getAttribute("opacity")!=="0" || taskReflections.getAttribute("opacity")!=="0") draw(elapsed);
-    frame=requestAnimationFrame(advance);
-  }
-  function sync() {
-    cancelAnimationFrame(frame); previous=undefined;
-    if (reducedMotion.matches) { elapsed=0; draw(end); return; }
-    if (visible && !document.hidden) frame=requestAnimationFrame(advance);
-  }
-  function align() {
-    const prefix=$(".logo-prefix").getBBox();
-    slot.setAttribute("transform","translate("+Math.ceil(prefix.x+prefix.width+4)+" 0)");
-  }
-  document.fonts.ready.then(align);
-  button.addEventListener("click",() => { elapsed=0; sync(); });
-  new IntersectionObserver(([entry]) => { visible=entry.isIntersecting; sync(); }).observe(button);
-  document.addEventListener("visibilitychange",sync);
-  reducedMotion.addEventListener("change",sync);
-  draw(reducedMotion.matches ? end : 0);
-}
-installSignature();
-
-// A single crop in normalized scene coordinates drives the three cover panels.
-function installDetailView() {
-  const image = $("#plate-image"), canvas = $("#detail-crop"), toggle = $("#detail-toggle");
-  const context = canvas.getContext("2d");
-  const sceneLabel = $(".plate-scene");
-  const sceneText = sceneLabel.textContent;
-  const clamp = n => Math.min(1, Math.max(0, n));
-  let x = .5, y = .5, drag, redraw = 0;
-  function draw() {
-    redraw = 0;
-    if (canvas.hidden || !image.naturalWidth) return;
-    const w = Math.floor(image.naturalWidth / 3), h = image.naturalHeight;
-    const gap = (image.naturalWidth - 3*w) / 2;
-    context.fillStyle = "#e3e7ed";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    for (let i=0; i<3; i++) {
-      const left = i * (w + gap);
-      context.drawImage(image,left+x*w/2,y*h/2,w/2,h/2,left,0,w,h);
-    }
-  }
-  function pan(nx,ny) {
-    x=clamp(nx); y=clamp(ny);
-    if (!redraw) redraw=requestAnimationFrame(draw);
-  }
-  function setDetail(enabled) {
-    drag=null; canvas.hidden=!enabled; canvas.tabIndex=enabled ? 0 : -1;
-    toggle.setAttribute("aria-pressed", String(enabled));
-    sceneLabel.textContent=enabled ? "Drag to pan" : sceneText;
-    if (enabled) { draw(); canvas.focus({preventScroll:true}); }
-    else toggle.focus({preventScroll:true});
-  }
-  toggle.addEventListener("click",() => setDetail(canvas.hidden));
-  image.addEventListener("load",draw);
-  canvas.addEventListener("keydown",event => {
-    const offset={ArrowLeft:[-.08,0],ArrowRight:[.08,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]}[event.key];
-    if (offset) pan(x+offset[0],y+offset[1]);
-    else if (event.key==="Home") pan(.5,.5);
-    else if (event.key==="Escape") setDetail(false);
-    else return;
-    event.preventDefault();
-  });
-  canvas.addEventListener("pointerdown",event => {
-    if (!event.isPrimary || event.button!==0) return;
-    const rect=canvas.getBoundingClientRect();
-    drag={id:event.pointerId,cx:event.clientX,cy:event.clientY,x,y,rect};
-    canvas.setPointerCapture(event.pointerId);
-  });
-  canvas.addEventListener("pointermove",event => {
-    if (drag?.id!==event.pointerId) return;
-    pan(drag.x-3*(event.clientX-drag.cx)/drag.rect.width,drag.y-(event.clientY-drag.cy)/drag.rect.height);
-  });
-  canvas.addEventListener("pointerup",event => {
-    if (drag?.id!==event.pointerId) return;
-    if (Math.hypot(event.clientX-drag.cx,event.clientY-drag.cy)<3) {
-      const fraction=(3*(event.clientX-drag.rect.left)/drag.rect.width)%1;
-      pan(drag.x+fraction-.5,drag.y+(event.clientY-drag.rect.top)/drag.rect.height-.5);
-    }
-    drag=null;
-  });
-  canvas.addEventListener("lostpointercapture",() => { drag=null; });
-}
-installDetailView();
 for (const b of $$("[data-view]")) b.addEventListener("click",() => chooseView(b.dataset.view));
 for (const b of $$("[data-target]")) b.addEventListener("click",() => {target = b.dataset.target; chooseView(view === "pair" ? "pair" : "compare");});
 $("#wipe").addEventListener("input", e => $("#picture").style.setProperty("--split",e.target.value+"%"));

@@ -527,88 +527,102 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
 @media(max-width:800px){.cover-inner{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}}
 @media(prefers-reduced-motion:reduce){.signature-button {cursor:default}}
 </style>
+
 <style id="project-cover-css">
-/* Paper cover */
-.mast .home-mark {display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#182c37;font:650 19px/1 var(--sans);letter-spacing:-.035em}
-.home-mark .icon {width:24px;height:24px;stroke-width:1.55}
-.mast-inner {max-width:1500px}
-.mast-nav {gap:clamp(15px,2.3vw,34px)}
+.mast-inner,.cover-inner {max-width:1500px}
+.mast-inner {height:clamp(52px,4.25vw,68px)}
+.mast .home-mark {display:inline-flex;align-items:center;gap:8px;color:#172e39;font:650 18px/1 var(--sans);letter-spacing:-.015em;text-decoration:none}
+.home-mark .icon {width:22px;height:22px;stroke-width:1.6}
+.mast-nav {gap:clamp(17px,2.25vw,33px)}
 .mast-nav a,.mast-nav .protocol {font-weight:550;font-size:13px}
-.mast-nav .protocol {margin-left:0}
-.cover {background:radial-gradient(ellipse at 85% 30%,#223b45 0%,#162d38 35%,#10222d 67%,#0e1e29 100%)}
-.cover::before {opacity:.58}
-.cover-inner {display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-areas:"title plate" "credits credits";align-items:center;max-width:1500px;gap:clamp(26px,2.7vw,45px) clamp(28px,3.7vw,67px);padding-block:clamp(42px,4.3vw,78px) clamp(24px,2.7vw,42px)}
-.cover-copy {grid-area:title;min-width:0;max-width:none}
-.cover .signature-button {width:clamp(182px,15.25vw,250px);max-width:95%;margin:0 0 clamp(14px,1.4vw,22px)}
+.mast-nav .protocol {margin:0}
+.cover {background:radial-gradient(ellipse at 85% 20%,#233e48 0%,#182f3a 34%,#10232e 73%,#0e202a)}
+.cover::before {opacity:.42}
+.cover-inner {display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:center;column-gap:clamp(30px,4vw,68px);padding-block:clamp(36px,3.9vw,66px);margin-inline:auto}
+.cover-copy {min-width:0;max-width:none}
 .cover h1 {margin:0}
-.cover .paper-name {display:block;max-width:none;font:560 clamp(38px,3.48vw,62px)/1.15 var(--sans);letter-spacing:-.025em;color:#f5fafc;text-wrap:pretty}
-.cover .paper-name .title-line {display:block}
-.cover .cover-actions {display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:clamp(22px,2.4vw,36px) 0 0}
-.research-link,.cover .cover-actions .research-link {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:7px 14px;border:1px solid #74909d71;border-radius:7px;background:none;color:#e9f1f4;letter-spacing:0;font:570 13px/1.3 var(--sans);text-decoration:none}
-.cover .cover-actions .research-link:hover {background:#e0f4fe0d;border-color:#8faab9}
-.research-link .icon {height:15px;width:15px;stroke-width:1.7}
-.research-link.is-pending {color:#c0cfd6;background:#d4e7ee06}
-.cover .cover-actions a.research-link {background:#e1f2f7;border-color:#e1f2f7;color:#152f3a}
-.cover .cover-actions a.research-link:hover {background:#f3fbff;border-color:#f3fbff}
-.research-link small {font:400 11px/1.3 var(--sans);color:#b4c4cc}
-.cover-plate {grid-area:plate;margin:0;align-self:center}
-.cover .plate-display {padding:4px 4px 0;border-radius:12px;background:#182b37;border-color:#c8e4ef3b;box-shadow:0 18px 52px -20px #050e1675}
-.cover .plate-display img {border-radius:8px 8px 1px 1px}
-.cover .plate-key a {padding:8px 3px}
-.cover-plate figcaption {margin:9px 2px 0;gap:8px 12px;flex-wrap:wrap}
-.cover .plate-controls {display:flex;align-items:center;gap:11px}
-.plate-controls a {display:inline-flex;align-items:center;gap:4px;text-decoration:none;font:550 12px/1.2 var(--sans);color:#d6e8f0}
-.plate-controls a:hover {text-decoration:underline}
-.plate-controls a .icon {width:12px;height:12px}
-.cover-credits {grid-area:credits;padding-top:clamp(18px,1.75vw,28px);border-top:1px solid #cbdee434;color:#e5eff3}
-.cover-authors {font:490 clamp(14.5px,1.15vw,18px)/1.67 var(--sans);letter-spacing:0}
+.cover .signature-button {width:clamp(176px,13.4vw,224px);max-width:100%;margin:0 0 clamp(10px,.95vw,16px)}
+.cover .paper-name {display:block;max-width:none;font:560 clamp(38px,3.48vw,59px)/1.13 var(--sans);color:#f3f8fa;letter-spacing:-.021em;text-wrap:pretty}
+.cover .title-line {display:block}
+.cover-credits {margin-top:clamp(18px,1.55vw,27px)}
+.cover-authors {max-width:67ch;font:470 clamp(15px,1.15vw,18px)/1.6 var(--sans);letter-spacing:0;color:#e5eef2;text-wrap:pretty}
 .cover-authors .author-person {white-space:nowrap}
-.cover-authors a {color:inherit;text-underline-offset:3px;text-decoration-color:#98bcc362;text-decoration-thickness:1px}
-.cover-authors a:hover {color:#fff;text-decoration-color:#d1edf4}
-.cover-credits sup {font-size:.65em;margin-left:.1em}
-.cover-affiliations {display:flex;flex-wrap:wrap;gap:3px 20px;margin:6px 0 0;padding:0;list-style:none;font:400 clamp(12px,.93vw,14px)/1.6 var(--sans);color:#bdd0d9}
-.cover-affiliations sup {margin:0 .27em 0 0;color:#d3e7ed}
-@media(max-width:990px) and (min-width:761px) {
-  .cover-inner {grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:25px}
-  .cover .paper-name {font-size:clamp(32px,3.45vw,40px)}
-  .cover-plate figcaption {align-items:flex-start;gap:5px}
-  .cover .plate-controls {gap:8px}
+.cover-authors a {color:inherit;text-underline-offset:3px;text-decoration-color:#7ba1b080;text-decoration-thickness:1px}
+.cover-authors a:hover {color:white;text-decoration-color:#b1d3df}
+.cover-credits sup {font-size:.65em;margin-left:.08em;color:#bdd0d9}
+.cover-affiliations {display:flex;flex-wrap:wrap;gap:1px 16px;margin:8px 0 0;padding:0;list-style:none;color:#bbccd5;font:400 clamp(12px,.95vw,14px)/1.55 var(--sans)}
+.cover-affiliations sup {margin:0 .3em 0 0;color:#d1e1e7}
+.cover .cover-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:clamp(18px,1.75vw,29px) 0 0}
+.cover-actions .resource {display:inline-flex;align-items:center;justify-content:center;min-height:38px;gap:7px;padding:7px 13px;border:1px solid #9bb7c14a;border-radius:7px;text-decoration:none;letter-spacing:0;background:transparent;color:#eef5f8;font:570 13px/1.25 var(--sans)}
+.cover-actions .resource.pending {color:#c2d0d7;background:#d0e1eb05}
+.resource .icon {height:15px;width:15px;stroke-width:1.7}
+.resource small {font:450 11px/1.25 var(--sans);color:#b9c9d2}
+.cover-actions .resource.demo {color:#153240;background:#e0f0f5;border-color:#e0f0f5}
+.cover-actions a.resource:hover {background:#aac7d71c;border-color:#b1ccd6}
+.cover-actions a.demo:hover {color:#112c37;background:#f2f9fb;border-color:#f2f9fb}
+.cover-plate {margin:0;min-width:0}
+.cover .plate-display {padding:3px 3px 0;border-radius:10px;background:#192d37;border:1px solid #cedeeb40;box-shadow:0 16px 46px -20px #06121d99}
+.cover .plate-display img {border-radius:7px 7px 0 0}
+.cover .plate-key a {padding:7px 4px;min-height:28px}
+.cover-plate figcaption {margin:8px 2px 0;gap:7px 12px;flex-wrap:wrap}
+.cover .plate-controls {display:flex;align-items:center;gap:10px}
+.plate-controls a {display:inline-flex;align-items:center;gap:4px;color:#d4e4ec;text-decoration:none;font:560 12px/1.25 var(--sans)}
+.plate-controls a:hover {text-decoration:underline}
+.plate-controls .icon {width:12px;height:12px}
+@media (min-width:1600px) {
+ .cover .paper-name {font-size:57px}
 }
-@media(max-width:760px) {
-  .mast-inner {min-height:54px;height:auto;padding-block:12px}
-  .mast-nav {gap:13px}
-  .mast-nav a,.mast-nav .protocol {font-size:12px}
-  .mast-nav .protocol {padding:2px 0 2px 12px}
-  .mast-nav a[href="#trajectory"] {display:none}
-  .cover-inner {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "credits" "plate";gap:23px;padding-block:32px 24px}
-  .cover .signature-button {width:167px;margin-bottom:15px}
-  .cover .paper-name {font-size:clamp(34px,7.55vw,51px);letter-spacing:-.031em;max-width:23ch}
-  .cover .paper-name .title-line {display:inline}
-  .cover .cover-actions {margin-top:20px;gap:8px}
-  .cover-credits {padding-top:15px}
-  .cover-affiliations {display:block;margin-top:5px}
-  .cover-authors {font-size:14.5px}
-  .cover .cover-plate {margin-top:2px}
+@media (min-width:851px) and (max-width:1100px) {
+ .cover-inner {column-gap:25px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .cover .paper-name {font-size:clamp(32px,3.45vw,38px)}
+ .cover .signature-button {width:165px}
+ .cover-affiliations {gap:1px 12px}
+ .cover-authors {font-size:14.5px}
+ .cover .plate-controls {gap:7px}
 }
-@media(max-width:520px) {
-  .cover .paper-name {max-width:none;font-size:clamp(28px,8vw,40px)}
-  .cover .paper-name .title-line,.cover .paper-name .title-tail {display:block}
+@media (max-width:850px) {
+ .mast-inner {height:54px}
+ .cover-inner {display:grid;grid-template-columns:minmax(0,1fr);row-gap:25px;padding-block:30px 24px}
+ .cover .signature-button {width:160px;margin-bottom:10px}
+ .cover .paper-name {font-size:clamp(32px,5.65vw,43px)}
+ .cover-authors {max-width:67ch}
+ .cover-credits {margin-top:15px}
+ .cover-affiliations {gap:1px 14px;margin-top:6px}
+ .cover .cover-actions {margin-top:16px}
+ .cover-plate {margin:0}
+ .cover .plate-display {max-width:none}
 }
-@media(max-width:425px) {
-  .mast-nav {gap:10px}
-  .mast-nav a[href="#results"] {display:none}
-  .mast-nav .protocol {padding-left:10px}
-  .mast .home-mark {font-size:17px;gap:5px}
-  .home-mark .icon {width:20px;height:20px}
-  .cover-plate figcaption {flex-wrap:wrap}
+@media (max-width:520px) {
+ .mast .home-mark {font-size:17px;gap:5px}
+ .mast-nav {gap:14px}
+ .mast-nav a,.mast-nav .protocol {font-size:12px}
+ .cover-inner {padding-top:23px;row-gap:20px}
+ .cover .signature-button {width:141px;margin-bottom:8px}
+ .cover .paper-name {font-size:clamp(26px,7.4vw,36px);line-height:1.13}
+ .cover-credits {margin-top:12px}
+ .cover-authors {font-size:14px;line-height:1.55}
+ .cover-affiliations {display:block;font-size:11.5px;line-height:1.55;margin-top:6px}
+ .cover-actions .resource {font-size:12.5px;gap:5px;min-height:35px;padding:6px 9px}
+ .cover-actions .resource small {font-size:10px}
+ .cover-actions .resource .icon {width:14px;height:14px}
+ .cover .cover-actions {gap:6px}
+ .cover-plate figcaption {margin-top:6px}
+}
+@media (max-width:354px) {
+ .cover-actions .resource {padding-inline:9px;min-height:41px}
+ .paper-state {display:grid;gap:1px;text-align:left}
+ .cover-actions .paper-state small {font-size:9px}
+ .cover .cover-actions {gap:5px}
 }
 </style>
 
 <style id="project-research-styles">
-.project-overview,.project-results{padding-block:clamp(38px,5vw,76px);border-bottom:1px solid var(--line);scroll-margin-top:20px}
-.project-intro,.project-results{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.45fr);gap:clamp(24px,5.5vw,88px);align-items:start}
-.project-intro h2,.project-results h2{font:600 clamp(31px,3.05vw,47px)/1.06 var(--sans);letter-spacing:-.044em;margin:0;color:var(--ink)}
-.project-intro p,.research-caption,.result-copy{font:400 clamp(15px,1.24vw,19px)/1.58 var(--sans);color:#324451;max-width:78ch}
+.project-overview{padding-block:clamp(38px,4.7vw,76px);border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.project-intro{width:min(100%,49rem);margin-inline:auto;font-size:clamp(16px,1.23vw,18.5px)}
+.project-intro h2{font:600 clamp(30px,2.7vw,43px)/1.12 var(--sans);letter-spacing:-.035em;text-align:center;margin:0 0 clamp(17px,1.75vw,27px);color:var(--ink)}
+.project-intro p{margin:0;font:400 1em/1.65 var(--sans);color:#344653;text-align:left}
+.project-intro p+p{margin-top:.75em}
+.research-caption{font:400 clamp(15px,1.24vw,19px)/1.58 var(--sans);color:#324451}
 .research-figure{margin:clamp(22px,2.6vw,39px) 0 0;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
 .research-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px clamp(12px,2.2vw,32px);border-bottom:1px solid var(--line);background:#fafbfc}
 .research-switch{display:flex;align-items:center;gap:4px}
@@ -627,20 +641,8 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
 .research-modal-bar h2{font:600 17px var(--sans);margin:0}
 .research-scroll{padding:14px;overflow:auto;max-height:calc(90vh - 62px)}
 .research-scroll img{display:block;width:100%;min-width:1120px;height:auto}
-.project-results{border-top:1px solid var(--line);margin-top:clamp(30px,4vw,56px)}
-.result-copy{margin-top:16px;font-size:clamp(15px,1.1vw,17px);max-width:46ch}
-.project-results table{width:100%;border-collapse:collapse;color:var(--ink);font:450 clamp(13px,1.1vw,17px)/1.35 var(--sans);font-variant-numeric:tabular-nums}
-.project-results th,.project-results td{text-align:right;padding:.68em .55em;border-bottom:1px solid var(--line)}
-.project-results thead th{color:#4a5e68;font-size:.84em;font-weight:650;border-top:2px solid #263e4c}
-.project-results tbody th{font-weight:500}
-.project-results th:first-child{text-align:left;padding-left:0}
-.project-results tbody td:last-child{font-weight:650;color:#144b5c}
-.project-results tbody tr:last-child>*{border-bottom:1px solid #74858e}
 @media(max-width:760px){
- .project-intro,.project-results{grid-template-columns:minmax(0,1fr);gap:16px}
  .research-image{min-height:0;padding:12px}
- .project-results h2,.project-intro h2{font-size:34px}
- .result-copy{max-width:unset;margin-top:11px}
  .research-figure{border-radius:10px}
  .research-switch button,.research-close,.research-enlarge{padding:7px 8px;font-size:13px}
  .research-controls{padding:8px}
@@ -669,7 +671,7 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
   <a class="skip" href="#experiment">Skip to experiment</a>
   <header class="mast" id="top"><div class="mast-inner">
     <a class="identity home-mark" href="#top" aria-label="RL-3A project home"><svg class="icon" aria-hidden="true"><use href="#i-lens"/></svg>RL-3A</a>
-    <nav class="mast-nav" aria-label="Page sections"><a href="#overview">Overview</a><a href="#experiment">Demo</a><a href="#results">Results</a><button class="protocol" id="protocol-open">Protocol <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></nav>
+    <nav class="mast-nav" aria-label="Page sections"><a href="#overview">Abstract</a><a href="#experiment">Demo</a><button class="protocol" id="protocol-open">Protocol <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></nav>
   </div></header>
   <main>
     <section class="cover" aria-labelledby="paper-title"><div class="cover-inner">
@@ -717,9 +719,14 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
         </button>
 
         <h1 id="paper-title"><span class="sr-only">RL-3A: </span><span class="paper-name"><span class="title-line">Reinforcement Learning</span> <span class="title-line">for Joint 3A <span class="title-tail">Camera Control</span></span></span></h1>
-        <div class="cover-actions">
-          <span class="research-link is-pending" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8.5 13h7M8.5 16.5h5"/></svg>Paper <small>(forthcoming)</small></span>
-          <a class="research-link" href="#experiment"><svg class="icon" aria-hidden="true"><use href="#i-controls"/></svg>Try camera controls</a>
+        <div class="cover-credits" aria-label="Authors and affiliations">
+        <p class="cover-authors"><span class="author-person">Yuanlin Zhang<sup>1</sup></span>, <span class="author-person"><a href="https://scholar.google.com/citations?user=RZLYwR0AAAAJ">Chun-Le Guo</a><sup>1</sup></span>, <span class="author-person">Xiaoxia Xing<sup>2</sup></span>, <span class="author-person"><a href="https://scholar.google.com/citations?user=451OzVIAAAAJ">Jieyu Yuan</a><sup>1</sup></span>, <span class="author-person">Jianxing Zhang<sup>2</sup></span>, <span class="author-person">Zikun Liu<sup>2</sup></span>, <span class="author-person">Hyunhee Park<sup>3</sup></span>, <span class="author-person">Hyungju Chun<sup>3</sup></span>, <span class="author-person"><a href="https://scholar.google.com/citations?user=1_I0P-AAAAAJ">Chongyi Li</a><sup>1</sup></span></p>
+        <ul class="cover-affiliations"><li><sup>1</sup>Nankai University</li><li><sup>2</sup>Samsung R&amp;D Institute China – Beijing (SRC-B)</li><li><sup>3</sup>Camera Innovation Group, Samsung Electronics</li></ul>
+      </div>
+        <div class="cover-actions" role="group" aria-label="Project resources">
+          <span class="resource pending" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8.5 13h7M8.5 16.5h5"/></svg><span class="paper-state">Paper <small>Coming soon</small></span></span>
+          <a class="resource" href="https://github.com/c-pupil/RL-3A" title="View the RL-3A code on GitHub (repository access required)" aria-label="Code on GitHub (repository access required)"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.14.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> Code</a>
+          <a class="resource demo" href="#experiment"><svg class="icon" aria-hidden="true"><use href="#i-controls"/></svg>Live demo</a>
         </div>
       </div>
       <figure class="cover-plate">
@@ -736,17 +743,13 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
         </div>
         <figcaption><span><b>Flower stall</b><span class="plate-scene">TriASet / 0154</span></span><span class="plate-controls"><a href="#viewer" id="plate-replay"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch replay</a><button type="button" id="detail-toggle" aria-pressed="false" aria-controls="detail-crop"><svg class="icon" aria-hidden="true"><use href="#i-view"/></svg>2× detail</button></span></figcaption>
       </figure>
-
-      <div class="cover-credits" aria-label="Authors and affiliations">
-        <p class="cover-authors"><span class="author-person">Yuanlin Zhang<sup>1</sup></span>, <span class="author-person"><a href="https://scholar.google.com/citations?user=RZLYwR0AAAAJ">Chun-Le Guo</a><sup>1</sup></span>, <span class="author-person">Xiaoxia Xing<sup>2</sup></span>, <span class="author-person"><a href="https://scholar.google.com/citations?user=451OzVIAAAAJ">Jieyu Yuan</a><sup>1</sup></span>, <span class="author-person">Jianxing Zhang<sup>2</sup></span>, <span class="author-person">Zikun Liu<sup>2</sup></span>, <span class="author-person">Hyunhee Park<sup>3</sup></span>, <span class="author-person">Hyungju Chun<sup>3</sup></span>, <span class="author-person"><a href="https://scholar.google.com/citations?user=1_I0P-AAAAAJ">Chongyi Li</a><sup>1</sup></span></p>
-        <ul class="cover-affiliations"><li><sup>1</sup>Nankai University</li><li><sup>2</sup>Samsung R&amp;D Institute China – Beijing (SRC-B)</li><li><sup>3</sup>Camera Innovation Group, Samsung Electronics</li></ul>
-      </div>
     </div></section>
     <div class="shell">
 
     <section id="overview" class="project-overview" aria-labelledby="research-title">
-      <div class="project-intro"><h2 id="research-title">Research overview</h2>
-        <p>Exposure changes the evidence a camera uses to focus and balance color. A longer shutter can blur fine detail, while clipped highlights lose color information. RL-3A learns to adjust exposure, focus, and white balance together. After each new capture, it uses the image and its recent control history to choose the next settings.</p></div>
+      <div class="project-intro"><h2 id="research-title">Abstract</h2>
+        <p>Auto-exposure, autofocus, and auto white balance are interdependent. Adjusting one can change both image quality and the visual evidence used by the others. Independent or cascaded controllers do not account for these cross-task effects. We present RL-3A, which formulates joint 3A control as a finite-horizon partially observable Markov decision process. Specifically, we propose Imaging-Consistent Actor–Critic Learning (ICAC), a reinforcement learning framework that selects joint adjustments from statistical and reference-contrast visual histories and evaluates their imaging consequences using constructed immediate feedback and learned continuation values.</p>
+        <p>To provide online feedback during training, we build DreamCam-3A, a RAW-derived engine that synthesizes each new capture by simulating the coupled effects of the policy’s camera adjustments under sampled scene conditions. Using this engine, we construct TriASet, a dataset with matched fixed- and variable-aperture protocols. Experiments show improved image quality and task coordination over sequential and parallel compositions of independently trained controllers. Furthermore, RL-3A can learn capture strategies tailored to downstream ISP capabilities.</p></div>
       <div class="research-figure">
         <div class="research-controls">
           <div role="group" aria-label="Method diagram" class="research-switch">
@@ -812,22 +815,6 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
       <div class="film" id="film" role="group" aria-label="Recorded trajectory frames"></div>
     </section>
 
-    <section id="results" class="project-results" aria-labelledby="research-results">
-      <div><h2 id="research-results">Joint control results</h2>
-        <p class="result-copy">Across 107 TriASet scenes, the variable-aperture policy improves sRGB image quality and reduces all three control errors in eight new captures.</p>
-        <p class="result-copy">With aperture fixed, RL-3A reaches 29.27&nbsp;dB in eight captures and outperforms all three compositions of independently trained controllers, whose budgets range from eight to 24 captures.</p>
-      </div>
-      <table aria-label="Variable-aperture joint control over 107 scenes, paper Table 1(d)">
-        <thead><tr><th scope="col">Variable aperture</th><th scope="col">Initial capture</th><th scope="col">After 8 new captures</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">sRGB PSNR (dB)</th><td>10.98</td><td>29.19</td></tr>
-          <tr><th scope="row">sRGB SSIM</th><td>0.514</td><td>0.948</td></tr>
-          <tr><th scope="row">Exposure error (EV)</th><td>2.061</td><td>0.256</td></tr>
-          <tr><th scope="row">Optical-focus error (×10<sup>−3</sup>)</th><td>43.925</td><td>0.115</td></tr>
-          <tr><th scope="row">Mean illuminant angular error (°)</th><td>7.23</td><td>1.84</td></tr>
-        </tbody>
-      </table>
-    </section>
     <footer class="foot"><span>DreamCam-3A <i>/</i> RL-3A</span><a href="credits.txt">Credits and licenses</a><a href="#top">Back to top ↑</a></footer>
     <p id="status" class="sr-only" role="status" aria-live="polite"></p>
     <noscript>This interactive demo requires JavaScript.</noscript>

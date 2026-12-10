@@ -495,7 +495,7 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
 .cover::before {inset:-180% -32% -110%;opacity:.53}
 .cover-inner {display:block;width:calc(100% - 2 * var(--gutter));max-width:1560px;padding-block:clamp(36px,3.8vw,66px) clamp(37px,3.4vw,58px);margin-inline:auto}
 .cover-copy {width:100%;max-width:none;text-align:center}
-.cover .project-wordmark {display:block;width:clamp(230px,24vw,360px);height:auto;max-width:90%;margin:0 auto clamp(18px,1.8vw,28px);overflow:visible}
+.cover .project-signature {display:block;width:clamp(230px,24vw,360px);height:auto;max-width:90%;margin:0 auto clamp(18px,1.8vw,28px);overflow:visible}
 .cover h1 {margin:0}
 .cover .paper-name {display:block;max-width:100%;margin-inline:auto;font:560 clamp(35px,3.04vw,52px)/1.16 var(--sans);letter-spacing:-.025em;text-wrap:balance;color:#f5f8fa}
 .cover .title-line,.cover .title-tail {display:inline}
@@ -531,7 +531,7 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
   .mast-nav {gap:14px}
   .mast-nav a,.mast-nav .protocol {font-size:12px}
   .cover-inner {padding-block:31px 28px}
-  .cover .project-wordmark {width:clamp(183px,55vw,246px);margin-bottom:17px}
+  .cover .project-signature {width:clamp(183px,55vw,246px);margin-bottom:17px}
   .cover .paper-name {font-size:clamp(24px,6.4vw,32px);line-height:1.2;letter-spacing:-.017em}
   .cover-credits {margin-top:15px}
   .cover-authors {font-size:14px;line-height:1.6}
@@ -547,6 +547,24 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
   .cover .cover-actions {gap:5px}
   .cover-actions .paper-state {display:grid;text-align:left;gap:0}
   .cover-actions .resource {min-height:40px}
+}
+
+.cover .project-signature {padding:0;border:0;background:transparent;border-radius:5px;color:inherit;opacity:1;overflow:visible;cursor:pointer}
+.cover .project-signature:disabled {cursor:default;opacity:1}
+.cover .project-signature:active {transform:none}
+.cover .project-signature:focus-visible {outline:2px solid #b5ddea;outline-offset:6px}
+.cover .project-wordmark {display:block;width:100%;height:auto;overflow:visible}
+.project-wordmark .task-letter text {font:500 100px/1 var(--sans);letter-spacing:-.014em}
+.project-signature .signature-rim {visibility:hidden;pointer-events:none}
+.project-signature .signature-shine {transform:translateX(-105px)}
+@keyframes signature-sweep {
+  0% {transform:translateX(-105px)}
+  62%,100% {transform:translateX(310px)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .project-signature[data-phase="joint"] .signature-rim {visibility:visible}
+  .project-signature[data-phase="joint"] .signature-shine {animation:signature-sweep 3.2s linear infinite}
+  .project-signature.signature-paused .signature-shine {animation-play-state:paused}
 }
 </style>
 
@@ -610,13 +628,28 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
   <main>
     <section class="cover" aria-labelledby="paper-title"><div class="cover-inner">
       <div class="cover-copy">
-        <svg class="project-wordmark" viewBox="0 8 291 80" aria-hidden="true" focusable="false">
+        <button type="button" class="project-signature" aria-label="Replay the RL-3A wordmark animation" title="Replay the wordmark animation" disabled>
+<svg class="project-wordmark" viewBox="0 8 291 80" aria-hidden="true" focusable="false">
             <defs>
               <clipPath id="letter-bowl"><path d="M14 12h13c17 0 29 8 29 22S44 55 27 55H14Z"/></clipPath>
               <linearGradient id="polished-silver" x2="0" y2="1">
                 <stop stop-color="#f4fbfd"/><stop offset="1" stop-color="#b9d2de"/>
               </linearGradient>
+              <linearGradient id="signature-sheen" gradientUnits="userSpaceOnUse" x1="14" y1="66" x2="81" y2="48">
+                <stop offset="0" stop-color="#6297af" stop-opacity="0"/>
+                <stop offset=".29" stop-color="#598ba2" stop-opacity=".54"/>
+                <stop offset=".46" stop-color="#ddfaff" stop-opacity=".55"/>
+                <stop offset=".60" stop-color="white" stop-opacity=".98"/>
+                <stop offset=".73" stop-color="#f1fbff" stop-opacity=".76"/>
+                <stop offset=".84" stop-color="#bbdce9" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#bbdce9" stop-opacity="0"/>
+              </linearGradient>
+              <mask id="signature-alpha" maskUnits="userSpaceOnUse" x="-1" y="0" width="294" height="100" style="mask-type:alpha">
+                <use href="#signature-ink"/>
+              </mask>
             </defs>
+            <g id="signature-layout">
+              <g id="signature-ink">
             <g fill="#e9eef0">
               <path d="M1 11h27c18 0 29 8 29 23 0 10-6 17-16 21l19 28H44L25 56H14v27H1Z"/>
               <path d="M66 71h45v12H66z"/>
@@ -627,8 +660,127 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
             </g>
             <image href="assets/page/8c22bc8f05f0.webp" x="0" y="10.8" width="13.5" height="72.35" preserveAspectRatio="none" transform="translate(78.3 0) scale(-1 1)"/>
             <path fill="#dce9ef" d="M117 50h45v8h-45z"/>
-            <text x="170" y="83" textLength="120" lengthAdjust="spacingAndGlyphs" fill="url(#polished-silver)" style="font:560 100px/1 var(--sans);letter-spacing:0">3A</text>
+                <g transform="translate(170 0)">
+                  <g id="joint-name" transform="translate(0 83)"><text id="joint-glyphs" x="0" y="0"textLength="120" lengthAdjust="spacingAndGlyphs" fill="url(#polished-silver)" style="font:560 100px/1 var(--sans);letter-spacing:0">3A</text></g>
+                </g>
+              </g>
+              <g class="signature-initials" transform="translate(170 0)"><g class="task-letter" fill="#edcfac" opacity="0"><text>A<tspan></tspan></text></g>
+<g class="task-letter" fill="#b5dedd" opacity="0"><text>A<tspan></tspan></text></g>
+<g class="task-letter" fill="#c8c8e9" opacity="0"><text>A<tspan></tspan></text></g></g>
+            </g>
+            <g class="signature-rim" mask="url(#signature-alpha)" aria-hidden="true">
+              <rect class="signature-shine" x="-12" y="1" width="115" height="90" fill="url(#signature-sheen)"/>
+            </g>
           </svg>
+        </button>
+        <script>
+(() => {
+  const button = document.querySelector(".project-signature");
+  const svg = button.querySelector(".project-wordmark");
+  const layout = button.querySelector("#signature-layout");
+  const joint = button.querySelector("#joint-name");
+  const letters = Array.from(button.querySelectorAll(".task-letter"));
+  const tails = letters.map(letter => letter.querySelector("tspan"));
+  const names = ["uto exposure", "utofocus", "uto white balance"];
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const beat = 2150, gather = beat * 3, hold = gather + 530, merge = hold + 510, end = merge + 420;
+  const baseline = 83, slotX = 170, canvasWidth = 291;
+  const advances = [0, 0, 0];
+  let maxWidth = canvasWidth, elapsed = 0, previous, frame = 0, visible = true;
+
+  const clamp = u => Math.max(0, Math.min(1, u));
+  const ease = value => { const u = clamp(value); return u * u * (3 - 2 * u); };
+  const mix = (a, b, u) => a + (b - a) * u;
+
+  function measure() {
+    maxWidth = canvasWidth * button.closest(".cover-copy").clientWidth / Math.max(1, svg.clientWidth);
+    letters.forEach((letter, i) => { advances[i] = letter.querySelector("text").getComputedTextLength(); });
+  }
+
+  function showJoint() {
+    elapsed = end;
+    layout.removeAttribute("transform");
+    joint.setAttribute("opacity", "1");
+    joint.setAttribute("transform", "translate(0 83)");
+    letters.forEach(letter => letter.setAttribute("opacity", "0"));
+    button.dataset.phase = "joint";
+  }
+
+  function draw(time) {
+    if (time >= end) { showJoint(); return; }
+    button.dataset.phase = time < gather ? "tasks" : time < merge ? "gather" : "merge";
+    const collapse = ease((time - merge) / 380);
+    const impulse = clamp((time - hold - 160) / 210);
+    const shift = 1.4 * Math.sin(4 * Math.PI * impulse) * Math.sin(Math.PI * impulse);
+    const reveal = ease((time - merge - 94) / 280);
+    const lift = ease((time - gather) / 530);
+    joint.setAttribute("opacity", String(reveal));
+    joint.setAttribute("transform", "translate(" + mix(5, 0, reveal) + " 83)");
+    let rightEdge = slotX;
+    letters.forEach((letter, i) => {
+      const age = time - i * beat;
+      if (age < 0) { letter.setAttribute("opacity", "0"); return; }
+      const name = names[i];
+      let count = name.length;
+      if (age < 660) count = Math.floor(clamp(age / 660) * name.length);
+      if (age > 1390) count = Math.ceil((1 - clamp((age - 1390) / 360)) * name.length);
+      const suffix = name.slice(0, count);
+      if (tails[i].textContent !== suffix) {
+        tails[i].textContent = suffix;
+        advances[i] = letter.querySelector("text").getComputedTextLength();
+      }
+      const park = ease((age - 1750) / 355);
+      let x = mix(mix(0, 3 + i * 23, park), 44 * i, lift) + shift;
+      const y = mix(mix(baseline, 30, park), baseline, lift);
+      let size = mix(mix(.43, .225, park), .535, lift);
+      x = mix(x, 52, collapse);
+      size = mix(size, .98, collapse);
+      letter.setAttribute("transform", "translate(" + x + " " + y + ") scale(" + size + ")");
+      letter.setAttribute("opacity", String(mix(1, .81, park * (1 - lift)) * (1 - reveal)));
+      rightEdge = Math.max(rightEdge, slotX + x + size * advances[i]);
+    });
+    // Center the whole signature as longer task names open out. At lock the
+    // artwork returns to its original, unscaled 291-unit frame.
+    const width = mix(rightEdge, canvasWidth, reveal);
+    const scale = Math.min(1, (maxWidth - 6) / width);
+    layout.setAttribute("transform", "translate(" + (canvasWidth - width * scale) / 2 + " " +
+      47 * (1 - scale) + ") scale(" + scale + ")");
+  }
+
+  function tick(now) {
+    if (previous !== undefined) elapsed += Math.min(now - previous, 120);
+    previous = now;
+    draw(elapsed);
+    frame = elapsed < end ? requestAnimationFrame(tick) : 0;
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    previous = undefined;
+    button.disabled = motion.matches;
+    const running = visible && !document.hidden && !motion.matches;
+    button.classList.toggle("signature-paused", !running);
+    if (motion.matches) showJoint();
+    else if (running && elapsed < end) frame = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    elapsed = 0;
+    measure();
+    draw(0);
+    sync();
+  }
+
+  button.addEventListener("click", start);
+  new ResizeObserver(measure).observe(button.closest(".cover-copy"));
+  document.fonts.ready.then(measure);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(button);
+  document.addEventListener("visibilitychange", sync);
+  motion.addEventListener("change", sync);
+  if (motion.matches) sync(); else start();
+})();
+        </script>
 
         <h1 id="paper-title"><span class="sr-only">RL-3A: </span><span class="paper-name"><span class="title-line">Reinforcement Learning</span> <span class="title-line">for Joint 3A <span class="title-tail">Camera Control</span></span></span></h1>
         <div class="cover-credits" aria-label="Authors and affiliations">

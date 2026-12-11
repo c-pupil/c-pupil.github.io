@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Yuan-Lin Zhang, PhD student at Nankai University. Research in underwater imaging, depth reconstruction, and learning-based camera control.">
+  <meta name="description" content="Yuan-Lin Zhang, PhD student at Nankai University. Research in computational imaging and multimodal large language models.">
   <title>Yuan-Lin Zhang | Nankai University</title>
   <link rel="canonical" href="https://c-pupil.github.io/">
-  <link rel="stylesheet" href="assets/homepage/site.css">
+  <link rel="icon" type="image/jpeg" href="assets/homepage/avatar.jpg">
+  <link rel="stylesheet" href="assets/homepage/site.css?v=3">
 </head>
 <body>
   <header class="profile">
@@ -14,15 +15,15 @@
       <nav class="page-nav" aria-label="On this page">
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
       </nav>
       <div class="profile-content">
-        <h1>Yuan-Lin Zhang</h1>
-        <p class="affiliation">PhD student, <a href="https://en.nankai.edu.cn/">Nankai University</a></p>
-        <p class="bio">I am advised by Prof. <a href="https://li-chongyi.github.io/">Chongyi Li</a> and Prof. <a href="https://guochunle-zero.github.io/">Chun-Le Guo</a>. My research focuses on underwater imaging, depth reconstruction, and learning-based camera control.</p>
-        <ul class="links profile-links" aria-label="Contact and profiles">
-          <li><a href="mailto:zason_zyl@163.com">Email</a></li>
-          <li><a href="https://github.com/c-pupil">GitHub (@c-pupil)</a></li>
-        </ul>
+        <img class="profile-photo" src="assets/homepage/avatar.jpg" width="120" height="120" alt="Yuan-Lin Zhang's avatar">
+        <div>
+          <h1>Yuan-Lin Zhang</h1>
+          <p class="affiliation">PhD student, <a href="https://en.nankai.edu.cn/">Nankai University</a></p>
+          <p class="bio">I am advised by Prof. <a href="https://li-chongyi.github.io/">Chongyi Li</a> and Prof. <a href="https://guochunle-zero.github.io/">Chun-Le Guo</a>. My research focuses on computational imaging and multimodal large language models.</p>
+        </div>
       </div>
     </div>
   </header>
@@ -31,7 +32,7 @@
     <section class="section" aria-labelledby="news">
       <h2 id="news">News</h2>
       <ul class="news-list">
-        <li><time datetime="2026-12">Dec 2026</time><span>The <a href="https://c-pupil.github.io/projects/RL-3A/">RL-3A project page</a> is live with an interactive DreamCam-3A demo.</span></li>
+        <li><time datetime="2026-12">Dec 2026</time><span>The RL-3A project page is live with an interactive DreamCam-3A demo.</span></li>
         <li><time datetime="2026-09">Sep 2026</time><span>Code released for <a href="https://github.com/bilityniu/3D-USE">3D-USE</a> and <a href="https://github.com/XiaoxiKong/MarkCleaner">MarkCleaner</a>.</span></li>
         <li><time datetime="2026-08">Aug 2026</time><span><a href="https://arxiv.org/abs/2608.28020">3D-USE</a> is available on arXiv, and the <a href="https://github.com/c-pupil/W2WDiff">W2WDiff</a> inference code is available on GitHub.</span></li>
         <li><time datetime="2026-05">May 2026</time><span><a href="https://doi.org/10.1109/TIP.2026.3694143">3D-UIR</a> was published in <cite>IEEE Transactions on Image Processing</cite>.</span></li>
@@ -44,71 +45,16 @@
       <p class="author-note">* Equal contribution.</p>
 
       <article class="work">
-        <a class="thumbnail" href="https://jiangxinni.github.io/projects/D2A2/index.html" aria-label="D2A2 project page">
-          <img src="assets/homepage/d2a2.jpg" width="960" height="313" alt="Color-coded depth maps comparing guided depth super-resolution methods">
-        </a>
+        <div class="thumbnail">
+          <img src="assets/homepage/rl-3a-fig1.png" width="984" height="335" alt="Figure 1 illustrates task coupling, parameter coupling, and ISP-aware capture control">
+        </div>
         <div class="work-details">
-          <h3 id="d2a2">Boosting Guided Depth Super-Resolution via Large-Scale Depth Estimation Model and Dynamic Alignment-then-Fusion Strategy</h3>
-          <p class="authors"><strong>Yuanlin Zhang<sup>*</sup></strong>, Xinni Jiang<sup>*</sup>, Chun-Le Guo, Xiongxin Tang, Guoqing Wang, Wei Li, Xun Liu, Chongyi Li</p>
-          <p class="venue"><cite>Computational Visual Media</cite>, 2026 <span>(IF: 18.3)</span></p>
-          <ul class="links" aria-labelledby="d2a2">
-            <li><a href="papers/D2A2.pdf">Paper (PDF)</a></li>
-            <li><a href="https://jiangxinni.github.io/projects/D2A2/index.html">Project</a></li>
-            <li><a href="https://github.com/JiangXinni/D2A2">Code</a></li>
-          </ul>
+          <h3 id="rl-3a">RL-3A: Reinforcement Learning for Joint 3A Camera Control</h3>
+          <p class="authors">Joint control of auto-exposure, autofocus, and auto white balance.</p>
         </div>
       </article>
 
-      <article class="work">
-        <a class="thumbnail" href="https://c-pupil.github.io/projects/W2WDiff/index.html" aria-label="W2WDiff project page">
-          <img src="assets/homepage/w2wdiff.jpg" width="960" height="588" loading="lazy" alt="Side-by-side examples of underwater image enhancement with W2WDiff">
-        </a>
-        <div class="work-details">
-          <h3 id="w2wdiff">W2WDiff: Generalizing Underwater Diffusion Model via Unsupervised Underwater Conversion</h3>
-          <p class="authors"><strong>Yuanlin Zhang<sup>*</sup></strong>, Jieyu Yuan<sup>*</sup>, Xiao Chen, Xiongxin Tang, Qiao Chen, Yiquan Wang, Chongyi Li</p>
-          <p class="venue"><cite>IEEE Transactions on Geoscience and Remote Sensing</cite>, 2026</p>
-          <ul class="links" aria-labelledby="w2wdiff">
-            <li><a href="https://doi.org/10.1109/TGRS.2025.3629979">Paper</a></li>
-            <li><a href="https://c-pupil.github.io/projects/W2WDiff/index.html">Project</a></li>
-            <li><a href="https://github.com/c-pupil/W2WDiff">Code</a></li>
-            <li><a href="https://c-pupil.github.io/projects/W2WDiff/index.html#bib">BibTeX</a></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="work">
-        <a class="thumbnail" href="https://bilityniu.github.io/3D-UIR/" aria-label="3D-UIR project page">
-          <img src="assets/homepage/3d-uir.jpg" width="960" height="341" loading="lazy" alt="Underwater reconstruction results showing how 3D-UIR separates scene appearance from water effects">
-        </a>
-        <div class="work-details">
-          <h3 id="3d-uir">3D-UIR: 3D Gaussian for Underwater 3D Scene Reconstruction via Physics Based Appearance-Medium Decoupling</h3>
-          <p class="authors">Jieyu Yuan, Yujun Li, <strong>Yuanlin Zhang</strong>, Chunle Guo, Xiongxin Tang, Ruixing Wang, Chongyi Li</p>
-          <p class="venue"><cite>IEEE Transactions on Image Processing</cite>, 2026</p>
-          <ul class="links" aria-labelledby="3d-uir">
-            <li><a href="https://doi.org/10.1109/TIP.2026.3694143">Paper</a></li>
-            <li><a href="https://bilityniu.github.io/3D-UIR/">Project</a></li>
-            <li><a href="https://github.com/bilityniu/3D-UIR">Code</a></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="work">
-        <a class="thumbnail" href="https://xiaoxikong.github.io/MarkCleaner/" aria-label="MarkCleaner project page">
-          <img src="assets/homepage/markcleaner.jpg" width="960" height="366" loading="lazy" alt="MarkCleaner study overview and image examples">
-        </a>
-        <div class="work-details">
-          <h3 id="markcleaner">MarkCleaner: High-Fidelity Watermark Removal via Imperceptible Micro-Geometric Perturbation</h3>
-          <p class="authors">Xiaoxi Kong, Jieyu Yuan, Pengdi Chen, <strong>Yuanlin Zhang</strong>, Chongyi Li, Bin Li</p>
-          <p class="venue"><cite>arXiv preprint</cite>, 2026</p>
-          <ul class="links" aria-labelledby="markcleaner">
-            <li><a href="https://arxiv.org/abs/2602.01513">Paper</a></li>
-            <li><a href="https://xiaoxikong.github.io/MarkCleaner/">Project</a></li>
-            <li><a href="https://github.com/XiaoxiKong/MarkCleaner">Code</a></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="work">
+    <article class="work">
         <a class="thumbnail" href="https://bilityniu.github.io/3D-USE/" aria-label="3D-USE project page">
           <img src="assets/homepage/3d-use.jpg" width="960" height="252" loading="lazy" alt="Underwater novel views enhanced consistently across viewpoints by 3D-USE">
         </a>
@@ -124,26 +70,76 @@
         </div>
       </article>
 
-      <article class="work">
-        <a class="thumbnail" href="https://c-pupil.github.io/projects/RL-3A/" aria-label="RL-3A project page">
-          <img src="assets/homepage/rl-3a.jpg" width="960" height="243" loading="lazy" alt="Diagram of how DreamCam-3A renders a simulated camera capture">
+    <article class="work">
+        <a class="thumbnail" href="https://xiaoxikong.github.io/MarkCleaner/" aria-label="MarkCleaner project page" title="Figure by the MarkCleaner authors, resized from the project page under CC BY-SA 4.0">
+          <img src="assets/homepage/markcleaner.jpg" width="960" height="366" loading="lazy" alt="MarkCleaner study overview and image examples">
         </a>
         <div class="work-details">
-          <h3 id="rl-3a">RL-3A: Reinforcement Learning for Joint 3A Camera Control</h3>
-          <p class="authors">Joint control of auto-exposure, autofocus, and auto white balance.</p>
-          <ul class="links" aria-labelledby="rl-3a">
-            <li><a href="https://c-pupil.github.io/projects/RL-3A/">Project &amp; demo</a></li>
-            <li><a href="https://github.com/c-pupil/RL-3A">Code (access required)</a></li>
+          <h3 id="markcleaner">MarkCleaner: High-Fidelity Watermark Removal via Imperceptible Micro-Geometric Perturbation</h3>
+          <p class="authors">Xiaoxi Kong, Jieyu Yuan, Pengdi Chen, <strong>Yuanlin Zhang</strong>, Chongyi Li, Bin Li</p>
+          <p class="venue"><cite>arXiv preprint</cite>, 2026</p>
+          <ul class="links" aria-labelledby="markcleaner">
+            <li><a href="https://arxiv.org/abs/2602.01513">Paper</a></li>
+            <li><a href="https://xiaoxikong.github.io/MarkCleaner/">Project</a></li>
+            <li><a href="https://github.com/XiaoxiKong/MarkCleaner">Code</a></li>
+          </ul>
+        </div>
+      </article>
+
+    <article class="work">
+        <a class="thumbnail" href="https://bilityniu.github.io/3D-UIR/" aria-label="3D-UIR project page" title="Figure by the 3D-UIR authors, resized from the project page under CC BY-SA 4.0">
+          <img src="assets/homepage/3d-uir.jpg" width="960" height="341" loading="lazy" alt="Underwater reconstruction results showing how 3D-UIR separates scene appearance from water effects">
+        </a>
+        <div class="work-details">
+          <h3 id="3d-uir">3D-UIR: 3D Gaussian for Underwater 3D Scene Reconstruction via Physics Based Appearance-Medium Decoupling</h3>
+          <p class="authors">Jieyu Yuan, Yujun Li, <strong>Yuanlin Zhang</strong>, Chunle Guo, Xiongxin Tang, Ruixing Wang, Chongyi Li</p>
+          <p class="venue"><cite>IEEE Transactions on Image Processing</cite>, 2026</p>
+          <ul class="links" aria-labelledby="3d-uir">
+            <li><a href="https://doi.org/10.1109/TIP.2026.3694143">Paper</a></li>
+            <li><a href="https://bilityniu.github.io/3D-UIR/">Project</a></li>
+            <li><a href="https://github.com/bilityniu/3D-UIR">Code</a></li>
+          </ul>
+        </div>
+      </article>
+
+    <article class="work">
+        <a class="thumbnail" href="https://c-pupil.github.io/projects/W2WDiff/index.html" aria-label="W2WDiff project page">
+          <img src="assets/homepage/w2wdiff-fig1.png" width="1020" height="948" loading="lazy" alt="Figure 1 compares earlier diffusion-based underwater enhancement with W2WDiff's water-to-water transfer">
+        </a>
+        <div class="work-details">
+          <h3 id="w2wdiff">W2WDiff: Generalizing Underwater Diffusion Model via Unsupervised Underwater Conversion</h3>
+          <p class="authors"><strong>Yuanlin Zhang<sup>*</sup></strong>, Jieyu Yuan<sup>*</sup>, Xiao Chen, Xiongxin Tang, Qiao Chen, Yiquan Wang, Chongyi Li</p>
+          <p class="venue"><cite>IEEE Transactions on Geoscience and Remote Sensing</cite>, 2026</p>
+          <ul class="links" aria-labelledby="w2wdiff">
+            <li><a href="https://doi.org/10.1109/TGRS.2025.3629979">Paper</a></li>
+            <li><a href="https://c-pupil.github.io/projects/W2WDiff/index.html">Project</a></li>
+            <li><a href="https://github.com/c-pupil/W2WDiff">Code</a></li>
+            <li><a href="https://c-pupil.github.io/projects/W2WDiff/index.html#bib">BibTeX</a></li>
+          </ul>
+        </div>
+      </article>
+
+    <article class="work">
+        <a class="thumbnail" href="https://jiangxinni.github.io/projects/D2A2/index.html" aria-label="D2A2 project page">
+          <img src="assets/homepage/d2a2-fig1.png" width="984" height="366" loading="lazy" alt="Figure 1 illustrates the modality and resolution gaps and compares mutual information across downsampling scales">
+        </a>
+        <div class="work-details">
+          <h3 id="d2a2">Boosting Guided Depth Super-Resolution via Large-Scale Depth Estimation Model and Dynamic Alignment-then-Fusion Strategy</h3>
+          <p class="authors"><strong>Yuanlin Zhang<sup>*</sup></strong>, Xinni Jiang<sup>*</sup>, Chun-Le Guo, Xiongxin Tang, Guoqing Wang, Wei Li, Xun Liu, Chongyi Li</p>
+          <p class="venue"><cite>Computational Visual Media</cite>, 2026 <span>(IF: 18.3)</span></p>
+          <ul class="links" aria-labelledby="d2a2">
+            <li><a href="papers/D2A2.pdf">Paper (PDF)</a></li>
+            <li><a href="https://jiangxinni.github.io/projects/D2A2/index.html">Project</a></li>
+            <li><a href="https://github.com/JiangXinni/D2A2">Code</a></li>
           </ul>
         </div>
       </article>
     </section>
 
-    <footer class="footer">
-      <details>
-        <summary>Figure credits</summary>
-        <p>Thumbnails are resized from the <a href="https://jiangxinni.github.io/projects/D2A2/index.html">D2A2</a>, <a href="https://c-pupil.github.io/projects/W2WDiff/index.html">W2WDiff</a>, <a href="https://bilityniu.github.io/3D-UIR/">3D-UIR</a>, <a href="https://xiaoxikong.github.io/MarkCleaner/">MarkCleaner</a>, <a href="https://bilityniu.github.io/3D-USE/">3D-USE</a>, and <a href="https://c-pupil.github.io/projects/RL-3A/">RL-3A</a> project pages. The 3D-UIR and MarkCleaner thumbnails are credited to the respective paper authors under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
-      </details>
+    <footer class="section contact" aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <p>You are very welcome to contact me regarding my research. I typically respond within a few days.<br>
+        I can be contacted directly at <a href="mailto:zason_zyl@163.com"><strong>zason_zyl@163.com</strong></a>.</p>
     </footer>
   </main>
 </body>

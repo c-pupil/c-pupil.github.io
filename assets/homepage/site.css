@@ -218,15 +218,12 @@ a.thumbnail:hover { border-color: #729bb1; }
 .authors sup { line-height: 0; }
 .venue span { white-space: nowrap; }
 
-.first-author-view .work[data-authorship="co-author"] {
-  --ink: #545e69;
-  --muted: #646e78;
-  --accent: #566574;
-  color: var(--ink);
+.first-author-view .work[data-authorship="co-author"]:not(:hover, :focus-within) .thumbnail {
+  opacity: 0.72;
 }
 
-.first-author-view .work[data-authorship="co-author"] .thumbnail img {
-  filter: grayscale(1);
+.first-author-view .work[data-authorship="co-author"]:not(:hover, :focus-within) .work-details {
+  opacity: 0.88;
 }
 
 .links {

@@ -93,6 +93,33 @@ h1 {
   text-wrap: balance;
 }
 
+.motto::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-block-start: 0.4rem;
+  background-color: var(--accent);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motto { animation: motto-reveal 580ms ease-out 110ms both; }
+
+  .motto::after {
+    transform-origin: left center;
+    animation: motto-rule 500ms ease-out 280ms both;
+  }
+}
+
+@keyframes motto-reveal {
+  from { opacity: 0.4; transform: translateY(0.25rem); }
+}
+
+@keyframes motto-rule {
+  from { transform: scaleX(0); }
+}
+
 .section { padding-top: 1.5rem; }
 
 h2 {

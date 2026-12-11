@@ -105,8 +105,8 @@ h1 {
 
 @media (prefers-reduced-motion: no-preference) {
   .motto {
-    transform-origin: left center;
-    animation: motto-breathe 4.8s ease-in-out infinite;
+    animation: motto-enter 680ms ease-in-out 80ms both,
+               motto-float 3.12s ease-in-out 760ms infinite;
   }
 
   .motto::after {
@@ -115,9 +115,16 @@ h1 {
   }
 }
 
-@keyframes motto-breathe {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-0.22rem) scale(1.02); }
+@keyframes motto-enter {
+  from { opacity: 0.4; transform: translateY(0.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motto-float {
+  0%, 100% { transform: translateY(0); }
+  29% { transform: translateY(-0.3rem); }
+  57% { transform: translateY(0.06rem); }
+  80% { transform: translateY(-0.12rem); }
 }
 
 @keyframes motto-rule {

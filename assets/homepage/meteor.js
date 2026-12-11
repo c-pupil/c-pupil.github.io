@@ -77,7 +77,8 @@
     const edge = () => Math.max(5, Math.min(gutter - 6, 6 + gutter * (0.12 + Math.random() * 0.2)));
     const startX = sideX(edge());
     const turnX = sideX(edge());
-    const turnY = lane.getBoundingClientRect().top - bounds.top + 6;
+    const turnY = lane.getBoundingClientRect().top - bounds.top + 5;
+    const remainingY = endY - turnY;
     const endInset = track === 'inward'
       ? bounds.width * (0.17 + Math.random() * 0.26)
       : gutter + bounds.width * (0.025 + Math.random() * 0.075);
@@ -89,7 +90,7 @@
       x: endX,
       y: endY,
       compact: true,
-      path: `M ${startX} ${startY} L ${turnX} ${turnY} C ${turnX} ${turnY + 8}, ${curveX} ${endY - 7}, ${endX} ${endY}`,
+      path: `M ${startX} ${startY} L ${turnX} ${turnY} C ${turnX} ${turnY + remainingY * 0.42}, ${curveX} ${endY - remainingY * 0.33}, ${endX} ${endY}`,
     };
   }
 
@@ -123,9 +124,10 @@
 
   function placeTitle(x, y) {
     const inset = title.offsetWidth / 2 + 21;
+    const narrow = layer.clientWidth - page.offsetWidth < 192;
     title.classList.add('is-landed');
     title.style.left = Math.max(inset, Math.min(layer.clientWidth - inset, x)) + 'px';
-    title.style.top = y + 'px';
+    title.style.top = (narrow ? Math.max(y, layer.clientHeight - 14) : y) + 'px';
   }
 
   function titleHeld() {
@@ -138,7 +140,7 @@
       { opacity: 0, transform: 'translate(-50%, -12%)', easing: 'ease-out' },
       { opacity: 0.71, transform: 'translate(-50%, -112%)', offset: 0.17 },
       { opacity: 0.62, transform: 'translate(-50%, -132%)', offset: 0.59, easing: 'ease-in-out' },
-      { opacity: 0, transform: 'translate(-50%, -157%)' },
+      { opacity: 0, transform: 'translate(-50%, -145%)' },
     ], { duration: 3050, fill: 'forwards' });
 
     titleMotion = animation;

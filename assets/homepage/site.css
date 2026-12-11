@@ -104,14 +104,14 @@ a:hover { color: #113c56; }
 }
 
 .profile-landing:not([hidden]) {
-  height: 2.1rem;
-  margin-top: -0.7rem;
+  height: 1.75rem;
+  margin-top: -0.85rem;
 }
 
 @media (max-width: 60rem) {
   .profile-landing:not([hidden]) {
-    height: 2.45rem;
-    margin-top: -0.6rem;
+    height: 2.25rem;
+    margin-top: -0.75rem;
   }
 }
 
@@ -191,7 +191,7 @@ a:hover { color: #113c56; }
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 1.55rem;
-  padding: 1.3rem 0 1.5rem;
+  padding: 1.3rem 0 1.2rem;
 }
 
 .profile-photo {
@@ -422,7 +422,7 @@ a.thumbnail:hover { border-color: #729bb1; }
 
 @media (max-width: 38rem) {
   .page { width: min(calc(100% - 2rem), 47.5rem); }
-  .profile-content { gap: 1rem; padding: 1.1rem 0 1.45rem; }
+  .profile-content { gap: 1rem; padding: 1.1rem 0 1.15rem; }
   .profile-photo { width: 5.25rem; height: 5.25rem; }
   .work { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
   .thumbnail { width: min(100%, 16.5rem); }

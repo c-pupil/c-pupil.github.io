@@ -104,8 +104,15 @@ a:hover { color: #113c56; }
 }
 
 .profile-landing:not([hidden]) {
-  height: 2.85rem;
-  margin-top: -0.6rem;
+  height: 2.1rem;
+  margin-top: -0.7rem;
+}
+
+@media (max-width: 60rem) {
+  .profile-landing:not([hidden]) {
+    height: 2.45rem;
+    margin-top: -0.6rem;
+  }
 }
 
 .meteor-title {
@@ -139,6 +146,26 @@ a:hover { color: #113c56; }
   content: "";
 }
 
+.meteor-title-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.meteor-title-spark {
+  position: absolute;
+  top: calc(50% - 1.5px);
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #548aa6;
+  opacity: 0;
+}
+
+.meteor-title-spark:nth-child(2n) { background: #bb7d45; }
+.meteor-title-spark:nth-child(3n) { scale: 0.66; }
+
 @media (prefers-reduced-motion: reduce) {
   .profile-meteor {
     inset: auto 0.55rem 1rem auto;
@@ -164,7 +191,7 @@ a:hover { color: #113c56; }
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 1.55rem;
-  padding: 1.3rem 0 1.75rem;
+  padding: 1.3rem 0 1.5rem;
 }
 
 .profile-photo {

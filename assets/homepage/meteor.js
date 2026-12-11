@@ -7,6 +7,8 @@
   const ripple = impact.querySelector('.meteor-ripple');
   const flash = impact.querySelector('.meteor-flash');
   const title = profile.querySelector('.meteor-title');
+  const titleText = title.querySelector('.meteor-title-text');
+  const titleSparks = title.querySelector('.meteor-title-sparks');
   const lane = profile.querySelector('.profile-landing');
   const works = [...document.querySelectorAll('.work[data-short-title]')].map(work => ({
     name: work.dataset.shortTitle,
@@ -22,21 +24,27 @@
   let highlightedArticle;
   let highlightTimeout;
   let bounce;
+  let titleMotion;
 
   if (!works.length) return;
   lane.hidden = false;
 
-  const sparks = Array.from({ length: 11 }, () => {
-    const spark = document.createElement('span');
-    spark.className = 'meteor-spark';
-    impact.append(spark);
-    return spark;
-  });
+  function makeSparks(container, className, count) {
+    return Array.from({ length: count }, () => {
+      const spark = document.createElement('span');
+      spark.className = className;
+      container.append(spark);
+      return spark;
+    });
+  }
+
+  const sparks = makeSparks(impact, 'meteor-spark', 11);
+  const halo = makeSparks(titleSparks, 'meteor-title-spark', 9);
 
   function chooseWork() {
     const choices = works.length > 1 ? works.filter(work => work.hash !== title.hash) : works;
     const work = choices[Math.floor(Math.random() * choices.length)];
-    title.textContent = work.name;
+    titleText.textContent = work.name;
     title.href = work.hash;
     title.hidden = false;
   }
@@ -114,21 +122,72 @@
   }
 
   function placeTitle(x, y) {
-    const inset = title.offsetWidth / 2 + 12;
+    const inset = title.offsetWidth / 2 + 21;
     title.classList.add('is-landed');
     title.style.left = Math.max(inset, Math.min(layer.clientWidth - inset, x)) + 'px';
     title.style.top = y + 'px';
   }
 
+  function titleHeld() {
+    return document.activeElement === title || (hover.matches && title.matches(':hover'));
+  }
+
+  function animateTitle() {
+    titleMotion?.cancel();
+    const animation = title.animate([
+      { opacity: 0, transform: 'translate(-50%, -12%)', easing: 'ease-out' },
+      { opacity: 0.71, transform: 'translate(-50%, -112%)', offset: 0.17 },
+      { opacity: 0.62, transform: 'translate(-50%, -132%)', offset: 0.59, easing: 'ease-in-out' },
+      { opacity: 0, transform: 'translate(-50%, -157%)' },
+    ], { duration: 3050, fill: 'forwards' });
+
+    titleMotion = animation;
+    animation.onfinish = () => {
+      if (titleMotion !== animation) return;
+      titleMotion = null;
+      title.hidden = true;
+      animation.cancel();
+    };
+  }
+
+  function surroundTitle() {
+    const radiusX = title.offsetWidth / 2 + 10;
+    const radiusY = title.offsetHeight / 2 + 3;
+    halo.forEach((spark, index) => {
+      const angle = (index / halo.length) * Math.PI * 2 + Math.random() * 0.18;
+      const position = (distance, turn, size) =>
+        `translate(${Math.cos(angle + turn) * radiusX * distance}px, ${Math.sin(angle + turn) * radiusY * distance}px) scale(${size})`;
+
+      spark.animate([
+        { opacity: 0, transform: position(0.45, 0, 0.3) },
+        { opacity: 0.9, transform: position(0.88, 0.12, 1), offset: 0.24 },
+        { opacity: 0.6, transform: position(1, 0.4, 0.83), offset: 0.58 },
+        { opacity: 0, transform: position(1.22, 0.73, 0.3) },
+      ], { duration: 1220 + Math.random() * 360, easing: 'ease-out' });
+    });
+  }
+
   function showTitle(x, y) {
-    if (document.activeElement === title || (hover.matches && title.matches(':hover'))) return;
+    if (titleHeld()) return;
     chooseWork();
     placeTitle(x, y);
-    title.animate([
-      { opacity: 0, transform: 'translate(-50%, 0)' },
-      { opacity: 0.69, transform: 'translate(-50%, -112%)', offset: 0.55 },
-      { opacity: 0.65, transform: 'translate(-50%, -132%)' },
-    ], { duration: 660, easing: 'ease-out' });
+    animateTitle();
+    surroundTitle();
+  }
+
+  function holdTitle() {
+    if (!titleMotion) return;
+    titleMotion.pause();
+    titleMotion.currentTime = Math.max(530, Math.min(titleMotion.currentTime, 1790));
+  }
+
+  function resumeTitle() {
+    if (titleHeld() || title.hidden || reducedMotion.matches || !title.classList.contains('is-landed')) return;
+    if (!titleMotion) {
+      animateTitle();
+      titleMotion.currentTime = 530;
+    }
+    titleMotion.play();
   }
 
   function highlightWork(article) {
@@ -212,7 +271,8 @@
   }
 
   function reset() {
-    for (const animation of [...layer.getAnimations({ subtree: true }), ...title.getAnimations()]) animation.cancel();
+    for (const animation of [...layer.getAnimations({ subtree: true }), ...title.getAnimations({ subtree: true })]) animation.cancel();
+    titleMotion = null;
     flight = null;
   }
 
@@ -224,7 +284,10 @@
         title.classList.remove('is-landed');
         title.style.removeProperty('left');
         title.style.removeProperty('top');
-        if (!title.textContent) chooseWork();
+        if (!titleText.textContent) chooseWork();
+        title.hidden = false;
+      } else if (!titleHeld()) {
+        title.hidden = true;
       }
       return;
     }
@@ -247,7 +310,14 @@
     syncMotion();
   }).observe(layer);
   title.addEventListener('click', followWork);
+  title.addEventListener('focus', holdTitle);
+  title.addEventListener('blur', resumeTitle);
+  title.addEventListener('pointerenter', () => { if (hover.matches) holdTitle(); });
+  title.addEventListener('pointerleave', resumeTitle);
   document.addEventListener('visibilitychange', syncMotion);
-  reducedMotion.addEventListener('change', syncMotion);
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches && !titleHeld()) title.hidden = true;
+    syncMotion();
+  });
   syncMotion();
 })();

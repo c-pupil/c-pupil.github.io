@@ -27,5 +27,4 @@ for (const button of buttons) {
   button.addEventListener('click', () => sortPublications(button));
 }
 
-sortPublications(buttons[0]);
 controls.hidden = false;

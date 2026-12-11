@@ -78,15 +78,15 @@ h1 {
   letter-spacing: -0.035em;
 }
 
-.affiliation {
-  margin: 0.3rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
 .bio {
   max-width: 64ch;
   margin: 0.55rem 0 0;
+}
+
+.motto {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-style: italic;
 }
 
 .section { padding-top: 1.5rem; }
@@ -98,9 +98,17 @@ h2 {
   scroll-margin-top: 1rem;
 }
 
+.news-scroll {
+  max-block-size: 7.5rem;
+  margin: 0.65rem 0 0;
+  padding-inline-end: 0.5rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
 .news-list {
   list-style: none;
-  margin: 0.65rem 0 0;
+  margin: 0;
   padding: 0;
 }
 
@@ -122,6 +130,34 @@ h2 {
   font-size: 0.78rem;
   color: var(--muted);
   margin: 0.4rem 0 0;
+}
+
+.publications-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.65rem;
+}
+
+.work-sort {
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.work-sort button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  text-underline-offset: 0.19em;
+}
+
+.work-sort button:hover,
+.work-sort button[aria-pressed="true"] {
+  text-decoration: underline;
 }
 
 .work {

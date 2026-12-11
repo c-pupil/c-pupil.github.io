@@ -81,7 +81,10 @@ h1 {
 .bio {
   max-width: 64ch;
   margin: 0.55rem 0 0;
+  text-wrap: pretty;
 }
+
+.bio a { white-space: nowrap; }
 
 .motto {
   margin: 0.5rem 0 0;
@@ -102,8 +105,11 @@ h2 {
   max-block-size: 7.5rem;
   margin: 0.65rem 0 0;
   padding-inline-end: 0.5rem;
+  border-block-end: 1px solid var(--rule);
   overflow-y: auto;
   scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #758494 transparent;
 }
 
 .news-list {
@@ -155,9 +161,11 @@ h2 {
   text-underline-offset: 0.19em;
 }
 
-.work-sort button:hover,
+.work-sort button:hover { text-decoration: underline; }
 .work-sort button[aria-pressed="true"] {
+  color: var(--ink);
   text-decoration: underline;
+  text-decoration-thickness: 0.12em;
 }
 
 .work {
@@ -194,7 +202,11 @@ a.thumbnail:hover { border-color: #729bb1; }
   font-size: 0.94rem;
   font-weight: 680;
   line-height: 1.34;
+  scroll-margin-block-start: 1rem;
+  text-wrap: pretty;
 }
+
+.work h3:target { color: var(--accent); }
 
 .authors, .venue {
   margin: 0.28rem 0;
@@ -203,7 +215,19 @@ a.thumbnail:hover { border-color: #729bb1; }
 }
 
 .authors strong { color: var(--ink); }
+.authors sup { line-height: 0; }
 .venue span { white-space: nowrap; }
+
+.first-author-view .work[data-authorship="co-author"] {
+  --ink: #545e69;
+  --muted: #646e78;
+  --accent: #566574;
+  color: var(--ink);
+}
+
+.first-author-view .work[data-authorship="co-author"] .thumbnail img {
+  filter: grayscale(1);
+}
 
 .links {
   display: flex;

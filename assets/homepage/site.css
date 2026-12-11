@@ -35,8 +35,77 @@ a:hover { color: #113c56; }
 }
 
 .profile {
+  position: relative;
   background: var(--header);
   border-bottom: 1px solid var(--rule);
+}
+
+.profile > .page { position: relative; }
+
+.profile-meteors {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-meteors::before,
+  .profile-meteors::after {
+    --meteor-x: -2rem;
+    --meteor-y: 1.2rem;
+    content: "";
+    position: absolute;
+    width: 2.6rem;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #cb9361 2px, #6198b7 8px, #a6c9db 40%, transparent);
+    opacity: 0;
+    transform-origin: left center;
+    animation: profile-meteor 22s linear 1.4s infinite;
+  }
+
+  .profile-meteors::before {
+    left: calc(100% - 2.15rem);
+    top: 1.85rem;
+  }
+
+  .profile-meteors::after { display: none; }
+}
+
+@media (min-width: 66rem) and (prefers-reduced-motion: no-preference) {
+  .profile-meteors::before,
+  .profile-meteors::after {
+    --meteor-x: -4.85rem;
+    --meteor-y: 2.9rem;
+    width: 5rem;
+  }
+
+  .profile-meteors::before {
+    left: calc(50% + 24rem + clamp(3.5rem, 9vw, 9rem));
+    top: 27%;
+  }
+
+  .profile-meteors::after {
+    display: block;
+    left: calc(50% - 24rem - clamp(5rem, 8vw, 9rem));
+    top: 57%;
+    animation-delay: 12.4s;
+  }
+}
+
+@keyframes profile-meteor {
+  0% {
+    opacity: 0;
+    transform: rotate(-31deg) scaleX(0.58);
+  }
+
+  1.1% { opacity: 0.85; }
+
+  4.5%, 100% {
+    opacity: 0;
+    transform: translate(var(--meteor-x), var(--meteor-y)) rotate(-31deg) scaleX(1);
+  }
 }
 
 .page-nav {
@@ -106,7 +175,7 @@ h1 {
 @media (prefers-reduced-motion: no-preference) {
   .motto {
     animation: motto-enter 680ms ease-in-out 80ms both,
-               motto-float 4s ease-in-out 760ms infinite;
+               motto-float 3.6s ease-in-out 760ms infinite;
   }
 
   .motto::after {

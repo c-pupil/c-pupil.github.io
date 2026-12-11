@@ -7,12 +7,16 @@
   <title>Yuan-Lin Zhang | Nankai University</title>
   <link rel="canonical" href="https://c-pupil.github.io/">
   <link rel="icon" type="image/jpeg" href="assets/homepage/avatar.jpg">
-  <link rel="stylesheet" href="assets/homepage/site.css?v=15">
+  <link rel="stylesheet" href="assets/homepage/site.css?v=16">
   <script src="assets/homepage/publications.js?v=3" defer></script>
+  <script src="assets/homepage/meteor.js" defer></script>
 </head>
 <body>
   <header class="profile">
-    <div class="profile-meteors" aria-hidden="true"></div>
+    <div class="profile-meteors" aria-hidden="true">
+      <span class="profile-meteor"></span>
+      <span class="meteor-impact"></span>
+    </div>
     <div class="page">
       <nav class="page-nav" aria-label="On this page">
         <a href="#news">News</a>
@@ -26,6 +30,9 @@
           <p class="bio">I am a Ph.D. student at <a href="https://en.nankai.edu.cn/">Nankai University</a>, where I am a member of the <a href="https://pi-lab.xyz/">π Research Group</a> and am advised by Prof. <a href="https://li-chongyi.github.io/">Chongyi Li</a> and Prof. <a href="https://guochunle-zero.github.io/">Chun-Le Guo</a>. My research focuses on computational imaging and multimodal large language models (MLLMs). My recent research interests center on reinforcement learning for visual systems, from adaptive image signal processing (ISP) to post-training diffusion models and MLLMs.</p>
           <p class="motto">Pursue Worthwhile Questions, Not Merely Solvable Ones.</p>
         </div>
+      </div>
+      <div class="profile-discovery" hidden>
+        <a class="profile-discovery-link" href="#publications"><span></span><span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </header>
@@ -55,7 +62,7 @@
       </div>
       <p class="author-note">* Equal contribution.</p>
 
-      <article class="work" data-date="2026-12" data-authorship="first">
+      <article class="work" data-date="2026-12" data-authorship="first" data-short-title="RL-3A">
         <div class="thumbnail">
           <img src="assets/homepage/rl-3a-fig1.png" width="984" height="335" alt="Figure 1 illustrates task coupling, parameter coupling, and ISP-aware capture control">
         </div>
@@ -69,7 +76,7 @@
         </div>
       </article>
 
-      <article class="work" data-date="2026-09" data-authorship="co-author">
+      <article class="work" data-date="2026-09" data-authorship="co-author" data-short-title="3D-USE">
         <a class="thumbnail" href="https://bilityniu.github.io/3D-USE/" aria-label="3D-USE project page">
           <img src="assets/homepage/3d-use.jpg" width="960" height="252" loading="lazy" alt="Underwater novel views enhanced consistently across viewpoints by 3D-USE">
         </a>
@@ -85,7 +92,7 @@
         </div>
       </article>
 
-      <article class="work" data-date="2026-11" data-authorship="co-author">
+      <article class="work" data-date="2026-11" data-authorship="co-author" data-short-title="TextCanvasBench">
         <a class="thumbnail" href="https://arxiv.org/html/2611.38066v1#S1.F1" aria-label="TextCanvasBench Figure 1" title="Figure 1 by Qianqian Zhao et al., resized under CC BY 4.0">
           <img src="assets/homepage/textcanvasbench-fig1.jpg" width="1080" height="559" loading="lazy" alt="Figure 1 compares how five image models handle short prompts and longer, structured travel-guide prompts">
         </a>
@@ -100,7 +107,7 @@
         </div>
       </article>
 
-      <article class="work" data-date="2026-09" data-authorship="co-author">
+      <article class="work" data-date="2026-09" data-authorship="co-author" data-short-title="MarkCleaner">
         <a class="thumbnail" href="https://xiaoxikong.github.io/MarkCleaner/" aria-label="MarkCleaner project page" title="Figure by the MarkCleaner authors, resized from the project page under CC BY-SA 4.0">
           <img src="assets/homepage/markcleaner.jpg" width="960" height="366" loading="lazy" alt="MarkCleaner study overview and image examples">
         </a>
@@ -116,7 +123,7 @@
         </div>
       </article>
 
-      <article class="work" data-date="2026-05" data-authorship="co-author">
+      <article class="work" data-date="2026-05" data-authorship="co-author" data-short-title="3D-UIR">
         <a class="thumbnail" href="https://bilityniu.github.io/3D-UIR/" aria-label="3D-UIR project page" title="Figure by the 3D-UIR authors, resized from the project page under CC BY-SA 4.0">
           <img src="assets/homepage/3d-uir.jpg" width="960" height="341" loading="lazy" alt="Underwater reconstruction results showing how 3D-UIR separates scene appearance from water effects">
         </a>
@@ -132,7 +139,7 @@
         </div>
       </article>
 
-      <article class="work" data-date="2025" data-authorship="first">
+      <article class="work" data-date="2025" data-authorship="first" data-short-title="W2WDiff">
         <a class="thumbnail" href="https://c-pupil.github.io/projects/W2WDiff/index.html" aria-label="W2WDiff project page">
           <img src="assets/homepage/w2wdiff-fig1.png" width="1020" height="948" loading="lazy" alt="Figure 1 compares earlier diffusion-based underwater enhancement with W2WDiff's water-to-water transfer">
         </a>
@@ -149,7 +156,7 @@
         </div>
       </article>
 
-      <article class="work" data-date="2026" data-authorship="first">
+      <article class="work" data-date="2026" data-authorship="first" data-short-title="D2A2">
         <a class="thumbnail" href="https://jiangxinni.github.io/projects/D2A2/index.html" aria-label="D2A2 project page">
           <img src="assets/homepage/d2a2-fig1.png" width="984" height="366" loading="lazy" alt="Figure 1 illustrates the modality and resolution gaps and compares mutual information across downsampling scales">
         </a>

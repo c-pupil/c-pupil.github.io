@@ -6,13 +6,21 @@
   const impact = layer.querySelector('.meteor-impact');
   const ripple = impact.querySelector('.meteor-ripple');
   const flash = impact.querySelector('.meteor-flash');
-  const title = layer.querySelector('.meteor-title');
+  const title = profile.querySelector('.meteor-title');
   const lane = profile.querySelector('.profile-landing');
-  const works = [...document.querySelectorAll('.work[data-short-title]')].map(work => work.dataset.shortTitle);
+  const works = [...document.querySelectorAll('.work[data-short-title]')].map(work => ({
+    name: work.dataset.shortTitle,
+    hash: '#' + work.querySelector('h3').id,
+  }));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hover = matchMedia('(hover: hover)');
   let visible = true;
   let flight = null;
   let left = Math.random() < 0.5;
+  let cancelArrival;
+  let highlightedArticle;
+  let highlightTimeout;
+  let bounce;
 
   if (!works.length) return;
   lane.hidden = false;
@@ -25,8 +33,11 @@
   });
 
   function chooseWork() {
-    const choices = works.length > 1 ? works.filter(work => work !== title.textContent) : works;
-    title.textContent = choices[Math.floor(Math.random() * choices.length)];
+    const choices = works.length > 1 ? works.filter(work => work.hash !== title.hash) : works;
+    const work = choices[Math.floor(Math.random() * choices.length)];
+    title.textContent = work.name;
+    title.href = work.hash;
+    title.hidden = false;
   }
 
   function pathFor(bounds) {
@@ -80,17 +91,72 @@
     ], { duration: 360, easing: 'ease-out' });
   }
 
-  function showTitle(x, y) {
-    chooseWork();
+  function placeTitle(x, y) {
     const inset = title.offsetWidth / 2 + 12;
+    title.classList.add('is-landed');
     title.style.left = Math.max(inset, Math.min(layer.clientWidth - inset, x)) + 'px';
     title.style.top = y + 'px';
+  }
+
+  function showTitle(x, y) {
+    if (document.activeElement === title || (hover.matches && title.matches(':hover'))) return;
+    chooseWork();
+    placeTitle(x, y);
     title.animate([
       { opacity: 0, transform: 'translate(-50%, 0)' },
-      { opacity: 0.82, transform: 'translate(-50%, -105%)', offset: 0.14 },
-      { opacity: 0.71, transform: 'translate(-50%, -136%)', offset: 0.68 },
-      { opacity: 0, transform: 'translate(-50%, -171%)' },
-    ], { duration: 2700, easing: 'ease-out' });
+      { opacity: 0.69, transform: 'translate(-50%, -112%)', offset: 0.55 },
+      { opacity: 0.65, transform: 'translate(-50%, -132%)' },
+    ], { duration: 660, easing: 'ease-out' });
+  }
+
+  function highlightWork(article) {
+    clearTimeout(highlightTimeout);
+    bounce?.cancel();
+    highlightedArticle?.classList.remove('is-meteor-highlight');
+    highlightedArticle = article;
+    article.classList.add('is-meteor-highlight');
+    if (!reducedMotion.matches) {
+      bounce = article.animate([
+        { transform: 'translateY(0)' },
+        { transform: 'translateY(-6px)', offset: 0.32 },
+        { transform: 'translateY(0)', offset: 0.62 },
+        { transform: 'translateY(-2px)', offset: 0.79 },
+        { transform: 'translateY(0)' },
+      ], { duration: 630, easing: 'ease-in-out' });
+    }
+    highlightTimeout = setTimeout(() => article.classList.remove('is-meteor-highlight'), 2300);
+  }
+
+  function followWork(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const heading = document.getElementById(title.hash.slice(1));
+    const article = heading?.closest('.work');
+    if (!article) return;
+
+    event.preventDefault();
+    cancelArrival?.();
+    if (location.hash !== title.hash) history.pushState(null, '', title.hash);
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+
+    if (reducedMotion.matches) {
+      article.scrollIntoView({ block: 'center', behavior: 'instant' });
+      highlightWork(article);
+      return;
+    }
+
+    const arrive = () => {
+      cancelArrival();
+      highlightWork(article);
+    };
+    const fallback = setTimeout(arrive, 750);
+    cancelArrival = () => {
+      clearTimeout(fallback);
+      document.removeEventListener('scrollend', arrive);
+      cancelArrival = null;
+    };
+    document.addEventListener('scrollend', arrive, { once: true });
+    article.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
   function canFly() {
@@ -119,7 +185,7 @@
   }
 
   function reset() {
-    for (const animation of layer.getAnimations({ subtree: true })) animation.cancel();
+    for (const animation of [...layer.getAnimations({ subtree: true }), ...title.getAnimations()]) animation.cancel();
     flight = null;
   }
 
@@ -128,6 +194,7 @@
       reset();
       if (reducedMotion.matches) {
         meteor.style.removeProperty('offset-path');
+        title.classList.remove('is-landed');
         title.style.removeProperty('left');
         title.style.removeProperty('top');
         if (!title.textContent) chooseWork();
@@ -143,8 +210,16 @@
   }).observe(profile);
   new ResizeObserver(() => {
     reset();
+    if (!reducedMotion.matches) {
+      if (document.activeElement === title) {
+        placeTitle(parseFloat(title.style.left) || layer.clientWidth / 2, layer.clientHeight - 15);
+      } else {
+        title.hidden = true;
+      }
+    }
     syncMotion();
   }).observe(layer);
+  title.addEventListener('click', followWork);
   document.addEventListener('visibilitychange', syncMotion);
   reducedMotion.addEventListener('change', syncMotion);
   syncMotion();

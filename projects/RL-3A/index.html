@@ -579,6 +579,8 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
 .research-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px clamp(12px,2.2vw,32px);border-bottom:1px solid var(--line);background:#fafbfc}
 .research-switch{display:flex;align-items:center;gap:4px}
 .research-switch button,.research-enlarge,.research-close{padding:7px 12px;border-radius:6px;color:#526370;font:580 14px/1.25 var(--sans);white-space:nowrap}
+.research-switch button{display:inline-flex;align-items:center;gap:6px}
+.research-mark{display:block;width:20px;height:20px;flex:none;object-fit:contain}
 .research-switch button[aria-pressed="true"]{background:#183442;color:#fff}
 .research-switch button:hover:not([aria-pressed="true"]),.research-enlarge:hover,.research-close:hover{background:#e7edf1;color:#173543}
 .research-enlarge,.research-close{display:flex;align-items:center;gap:6px}
@@ -597,6 +599,7 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
  .research-image{min-height:0;padding:12px}
  .research-figure{border-radius:10px}
  .research-switch button,.research-close,.research-enlarge{padding:7px 8px;font-size:13px}
+ .research-mark{width:18px;height:18px}
  .research-controls{padding:8px}
  .research-enlarge .icon{width:15px;height:15px}
 }
@@ -803,8 +806,8 @@ a:focus-visible {outline:3px solid #0071e3;outline-offset:4px;}
       <div class="research-figure">
         <div class="research-controls">
           <div role="group" aria-label="Method diagram" class="research-switch">
-            <button type="button" data-research-target="engine" aria-controls="research-engine" aria-pressed="true">DreamCam-3A</button>
-            <button type="button" data-research-target="policy" aria-controls="research-policy" aria-pressed="false">ICAC</button>
+            <button type="button" data-research-target="engine" aria-controls="research-engine" aria-pressed="true"><img class="research-mark" src="assets/page/dreamcam-3a-mark.png" width="20" height="20" alt=""><span>DreamCam-3A</span></button>
+            <button type="button" data-research-target="policy" aria-controls="research-policy" aria-pressed="false"><img class="research-mark" src="assets/page/icac-mark.png" width="20" height="20" alt=""><span>ICAC</span></button>
           </div>
           <button type="button" class="research-enlarge" aria-haspopup="dialog" aria-controls="research-modal"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span>Enlarge diagram</span></button>
         </div>

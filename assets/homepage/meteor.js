@@ -17,6 +17,7 @@
   let visible = true;
   let flight = null;
   let left = Math.random() < 0.5;
+  const previousTrack = { left: null, right: null };
   let cancelArrival;
   let highlightedArticle;
   let highlightTimeout;
@@ -42,24 +43,45 @@
 
   function pathFor(bounds) {
     const gutter = Math.max(0, (bounds.width - page.offsetWidth) / 2);
-    const wide = gutter >= 96;
-    const sideX = offset => left ? offset : bounds.width - offset;
-    const startX = sideX(Math.max(5, Math.min(gutter - 6, 6 + gutter * (0.12 + Math.random() * 0.2))));
-    const endX = sideX(wide ? gutter * (0.42 + Math.random() * 0.43) : bounds.width * (0.17 + Math.random() * 0.26));
-    const startY = 24 + Math.random() * 24;
-    const endY = bounds.height - 14 - Math.random() * 7;
+    const onLeft = left;
     left = !left;
+    const side = onLeft ? 'left' : 'right';
+    const sideX = offset => onLeft ? offset : bounds.width - offset;
+    const options = ['inward', 'straight', 'outward'].filter(track => track !== previousTrack[side]);
+    const track = options[Math.floor(Math.random() * options.length)];
+    previousTrack[side] = track;
+    const startY = 22 + Math.random() * 46;
+    const endY = bounds.height - 14 - Math.random() * 7;
 
-    if (wide) {
+    if (gutter >= 96) {
+      const outer = 11;
+      const inner = gutter - Math.min(54, Math.max(23, gutter * 0.17));
+      const space = inner - outer;
+      const tilt = track === 'straight'
+        ? (Math.random() - 0.5) * 13
+        : Math.min(150, space * (0.29 + Math.random() * 0.37)) * (track === 'inward' ? 1 : -1);
+      const middle = outer + Math.abs(tilt) / 2 + Math.random() * (space - Math.abs(tilt));
+      const startX = sideX(middle - tilt / 2);
+      const endX = sideX(middle + tilt / 2);
       return { x: endX, y: endY, path: `M ${startX} ${startY} L ${endX} ${endY}` };
     }
 
+    const edge = () => Math.max(5, Math.min(gutter - 6, 6 + gutter * (0.12 + Math.random() * 0.2)));
+    const startX = sideX(edge());
+    const turnX = sideX(edge());
     const turnY = lane.getBoundingClientRect().top - bounds.top + 6;
-    const curveX = startX + (endX - startX) * 0.66;
+    const endInset = track === 'inward'
+      ? bounds.width * (0.17 + Math.random() * 0.26)
+      : gutter + bounds.width * (0.025 + Math.random() * 0.075);
+    const endX = sideX(endInset);
+    const curveX = track === 'outward'
+      ? sideX(endInset + Math.min(38, bounds.width * 0.1))
+      : turnX + (endX - turnX) * 0.66;
     return {
       x: endX,
       y: endY,
-      path: `M ${startX} ${startY} L ${startX} ${turnY} C ${startX} ${turnY + 8}, ${curveX} ${endY - 7}, ${endX} ${endY}`,
+      compact: true,
+      path: `M ${startX} ${startY} L ${turnX} ${turnY} C ${turnX} ${turnY + 8}, ${curveX} ${endY - 7}, ${endX} ${endY}`,
     };
   }
 
@@ -164,13 +186,18 @@
   }
 
   function fly() {
-    const { x, y, path } = pathFor(layer.getBoundingClientRect());
+    const { x, y, path, compact } = pathFor(layer.getBoundingClientRect());
     meteor.style.offsetPath = `path("${path}")`;
+    const taper = compact ? [
+      { width: getComputedStyle(meteor).width, offset: 0.72 },
+      { width: '15px', offset: 0.88 },
+    ] : [];
     const animation = meteor.animate([
       { opacity: 0, offsetDistance: '0%' },
       { opacity: 0.98, offset: 0.1 },
+      ...taper,
       { opacity: 0.92, offset: 0.97 },
-      { opacity: 0, offsetDistance: '100%' },
+      { opacity: 0, offsetDistance: '100%', ...(compact ? { width: '15px' } : {}) },
     ], { duration: 4200 });
 
     flight = animation;

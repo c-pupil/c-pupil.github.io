@@ -49,36 +49,44 @@ a:hover { color: #113c56; }
   pointer-events: none;
 }
 
+.profile-meteors::before,
+.profile-meteors::after {
+  --meteor-x: -2rem;
+  --meteor-y: 1.2rem;
+  content: "";
+  position: absolute;
+  width: 3.2rem;
+  height: 7px;
+  background:
+    radial-gradient(circle at 3.5px 50%, #ffe3af 1px, #c68043 1.5px 2.3px, transparent 3px),
+    linear-gradient(90deg, #6494b1 4px, #80afc8 30%, transparent 97%) center / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 2px #c98c5152);
+  opacity: 0.48;
+  transform: rotate(-31deg) scaleX(0.74);
+  transform-origin: left center;
+}
+
+.profile-meteors::before {
+  left: calc(100% - 2.25rem);
+  top: 1.8rem;
+}
+
+.profile-meteors::after { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
   .profile-meteors::before,
   .profile-meteors::after {
-    --meteor-x: -2rem;
-    --meteor-y: 1.2rem;
-    content: "";
-    position: absolute;
-    width: 2.6rem;
-    height: 2px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #cb9361 2px, #6198b7 8px, #a6c9db 40%, transparent);
     opacity: 0;
-    transform-origin: left center;
-    animation: profile-meteor 22s linear 1.4s infinite;
+    animation: profile-meteor 12s linear 350ms infinite;
   }
-
-  .profile-meteors::before {
-    left: calc(100% - 2.15rem);
-    top: 1.85rem;
-  }
-
-  .profile-meteors::after { display: none; }
 }
 
-@media (min-width: 66rem) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 66rem) {
   .profile-meteors::before,
   .profile-meteors::after {
     --meteor-x: -4.85rem;
     --meteor-y: 2.9rem;
-    width: 5rem;
+    width: 5.4rem;
   }
 
   .profile-meteors::before {
@@ -87,22 +95,30 @@ a:hover { color: #113c56; }
   }
 
   .profile-meteors::after {
-    display: block;
-    left: calc(50% - 24rem - clamp(5rem, 8vw, 9rem));
+    left: calc(50% - 24rem - clamp(5.6rem, 8vw, 9rem));
     top: 57%;
-    animation-delay: 12.4s;
+  }
+}
+
+@media (min-width: 66rem) and (prefers-reduced-motion: no-preference) {
+  .profile-meteors::before,
+  .profile-meteors::after { animation-duration: 16s; }
+
+  .profile-meteors::after {
+    display: block;
+    animation-delay: 8.35s;
   }
 }
 
 @keyframes profile-meteor {
   0% {
     opacity: 0;
-    transform: rotate(-31deg) scaleX(0.58);
+    transform: rotate(-31deg) scaleX(0.74);
   }
 
-  1.1% { opacity: 0.85; }
+  1.45%, 2.4% { opacity: 0.92; }
 
-  4.5%, 100% {
+  7.25%, 100% {
     opacity: 0;
     transform: translate(var(--meteor-x), var(--meteor-y)) rotate(-31deg) scaleX(1);
   }

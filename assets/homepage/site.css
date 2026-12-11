@@ -106,7 +106,7 @@ h1 {
 @media (prefers-reduced-motion: no-preference) {
   .motto {
     animation: motto-enter 680ms ease-in-out 80ms both,
-               motto-float 3.6s ease-in-out 760ms infinite;
+               motto-float 4s ease-in-out 760ms infinite;
   }
 
   .motto::after {
